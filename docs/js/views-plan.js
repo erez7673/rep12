@@ -1,7 +1,7 @@
 // My Plan, day preview, active workout and summary screens.
 import { state, profile, exById, photoFor, isAvailable, touchProfile, touchGym, save, lastLogFor } from './store.js';
 import { esc, icon, thumb, register, sheet, closeSheet, toast, fmtClock, fmtKg, fmtDate, fmtDur, setLabel, themeButton } from './ui.js';
-import { currentWeek, planProgress, dayFocus, planPhase, isCustom, buildSession, estimateMinutes, estimateCalories, swapOptions, generatePlan, sortDay, itemArea, editKey, AREAS, setDayAreas, exPerDay, dayCap, warmOptions, warmPref, sessionBudget, TEMPLATES, TPL_PHASES, generateTemplatePlan, templateDayText, tplRx, dayName, planTitle, PLACES, setDayAt, nextStep, prevStep } from './planner.js';
+import { currentWeek, planProgress, dayFocus, planPhase, isCustom, buildSession, sessionItem, estimateMinutes, estimateCalories, swapOptions, generatePlan, sortDay, itemArea, editKey, AREAS, setDayAreas, exPerDay, dayCap, warmOptions, warmPref, sessionBudget, TEMPLATES, TPL_PHASES, generateTemplatePlan, templateDayText, tplRx, dayName, planTitle, PLACES, setDayAt, nextStep, prevStep } from './planner.js';
 import { HOME_EQUIP } from './equipment.js';
 import { MUSCLES } from './exercises.js';
 import * as W from './workout.js';
@@ -480,6 +480,24 @@ register({
 // ───────────── Active workout ─────────────
 let openItem = null;
 
+// Only an exercise with no logged set can be swapped, and only in a workout of the current plan.
+function canSwapInSession(it) {
+  const s = state.session; const p = profile();
+  return !!(p?.plan && s.planId === p.plan.id && p.plan.days[s.dayIdx] && !it.sets.some(x => x.done));
+}
+
+function openSessSwap(i, all) {
+  const s = state.session; const p = profile(); const it = s.items[i];
+  const cur = exById(it.exId);
+  const opts = swapOptions(p.stats, p.plan, s.dayIdx, -1, all, { exId: it.exId, pat: cur?.pat }, s.items.map(x => x.exId));
+  const area = AREAS[itemArea(p.plan.days[s.dayIdx], { exId: it.exId, pat: cur?.pat })]?.name || '';
+  sheet(`${closeX()}<h2>${esc(exName(it.exId, it.name))}</h2>
+    <p class="muted small">${t('Pick another exercise for today. Your plan stays the same.')}</p>
+    ${all ? '' : `<button class="row" data-act="sess-swap-all" data-i="${i}">${icon.swap}<b>${t('Show all exercises')}</b></button>`}
+    <h3>${all ? t('Swap for any exercise') : t('Swap for another {area} exercise', { area: esc(area) })} <small class="muted">(${opts.length})</small></h3>
+    ${opts.length ? opts.map(o => `<button class="row" data-act="sess-swap-do" data-i="${i}" data-ex="${o.id}">${thumb(o, photoFor(o.id), 'sm')}<span><b>${esc(o.name)}</b><small>${esc(MUSCLES[o.m])}</small></span></button>`).join('') : `<p class="muted">${t('No alternatives with your current gym setup.')}</p>`}`);
+}
+
 export function sessionView() {
   const s = state.session;
   if (!s?.startedAt) return { html: `<header class="bar"><button class="iconbtn" data-act="back" aria-label="${t('Back')}">${icon.back}</button><h2>${t('Workout')}</h2><span></span></header><div class="card center"><p>${t('No workout in progress.')}</p><a class="btn primary" href="#/plan">${t('Go to my plan')}</a></div>` };
@@ -650,10 +668,21 @@ register({
     const i = +el.dataset.i; const it = state.session.items[i];
     sheet(`<h2>${esc(exName(it.exId, it.name))}</h2>
       <button class="row" data-act="go" data-href="#/ex/${encodeURIComponent(it.exId)}">${icon.info}<b>${t('How to do it')}</b></button>
+      ${canSwapInSession(it) ? `<button class="row" data-act="sess-swap" data-i="${i}">${icon.swap}<span><b>${t('Swap this exercise')}</b><small>${t('Machine taken? Use another one, just for today.')}</small></span></button>` : ''}
       <button class="row" data-act="set-rest" data-i="${i}" data-v="-15"><b>${t('Rest −15 s')}</b><small>${t('now {n} s', { n: it.rest })}</small></button>
       <button class="row" data-act="set-rest" data-i="${i}" data-v="15"><b>${t('Rest +15 s')}</b></button>
       <button class="row" data-act="del-set" data-i="${i}"><b>${t('Remove last set')}</b></button>
       <button class="row danger" data-act="skip-ex" data-i="${i}"><b>${t('Skip this exercise today')}</b></button>`);
+  },
+  // Swap an exercise inside the running workout, for today only (the plan stays as it is).
+  'sess-swap': (el) => openSessSwap(+el.dataset.i, false),
+  'sess-swap-all': (el) => openSessSwap(+el.dataset.i, true),
+  'sess-swap-do': (el) => {
+    const s = state.session; const p = profile(); const i = +el.dataset.i;
+    const ni = sessionItem(p, el.dataset.ex, s.week, s.dayIdx);
+    if (!ni || !s.items[i] || s.items[i].sets.some(x => x.done)) return;
+    s.items[i] = ni;
+    openItem = i; save(); closeSheet(); rerender(); toast(t('Swapped for today'));
   },
   'set-rest': (el) => { const it = state.session.items[+el.dataset.i]; it.rest = Math.max(15, it.rest + +el.dataset.v); save(); closeSheet(); rerender(); },
   'del-set': (el) => { const it = state.session.items[+el.dataset.i]; if (it.sets.length > 1) it.sets.pop(); save(); closeSheet(); rerender(); },

@@ -1613,4 +1613,9 @@ export default {
   1615: "Mostrar todos os exercícios",
   1616: "Trocar por qualquer exercício",
   1617: "Veja como fazer o exercício, troque-o por outro para os mesmos músculos ou tire-o deste dia. Exercícios com peso corporal também mostram um nível mais fácil e um mais difícil. Quando todas as séries ficarem fáceis, aparece o botão Subir de nível. Toque em Mostrar todos os exercícios para trocar por qualquer um, não só pelos mesmos músculos.",
+  1618: "Escolha outro exercício para hoje. Seu plano continua o mesmo.",
+  1619: "Trocar este exercício",
+  1620: "Aparelho ocupado? Use outro, só por hoje.",
+  1621: "Trocado por hoje",
+  1622: "Durante o treino, toque em ✓ após cada série. O cronômetro de descanso começa sozinho e apita quando é hora da próxima série. A tela fica ligada e as cargas sobem conforme você fica mais forte. Se um aparelho estiver ocupado, toque em ⋯ no exercício e escolha Trocar este exercício.",
 };

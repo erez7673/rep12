@@ -1,0 +1,5 @@
+1618	Escolha outro exercício para hoje. Seu plano continua o mesmo.
+1619	Trocar este exercício
+1620	Aparelho ocupado? Use outro, só por hoje.
+1621	Trocado por hoje
+1622	Durante o treino, toque em ✓ após cada série. O cronômetro de descanso começa sozinho e apita quando é hora da próxima série. A tela fica ligada e as cargas sobem conforme você fica mais forte. Se um aparelho estiver ocupado, toque em ⋯ no exercício e escolha Trocar este exercício.

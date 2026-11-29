@@ -1613,4 +1613,9 @@ export const KEYS = {
   1615: "Show all exercises",
   1616: "Swap for any exercise",
   1617: "See how to do the exercise, swap it for another one for the same muscles, or remove it from this day. Body-weight exercises also show an easier and a harder step. When every set gets easy, a Level up button appears. Tap Show all exercises to swap for any exercise, not only the same muscles.",
+  1618: "Pick another exercise for today. Your plan stays the same.",
+  1619: "Swap this exercise",
+  1620: "Machine taken? Use another one, just for today.",
+  1621: "Swapped for today",
+  1622: "During the workout, tap ✓ after each set. The rest timer starts by itself and beeps when it's time for the next set. The screen stays on, and the weights go up as you get stronger. If a machine is taken, tap ⋯ on the exercise and choose Swap this exercise.",
 };

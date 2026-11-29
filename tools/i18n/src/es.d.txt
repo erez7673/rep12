@@ -1,0 +1,5 @@
+1618	Elige otro ejercicio para hoy. Tu plan no cambia.
+1619	Cambiar este ejercicio
+1620	¿Máquina ocupada? Usa otra, solo por hoy.
+1621	Cambiado por hoy
+1622	Durante el entrenamiento, toca ✓ después de cada serie. El temporizador de descanso empieza solo y suena cuando toca la siguiente serie. La pantalla se queda encendida y los pesos suben a medida que te fortaleces. Si una máquina está ocupada, toca ⋯ en el ejercicio y elige Cambiar este ejercicio.

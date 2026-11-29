@@ -1,0 +1,5 @@
+1618	Valitse tälle päivälle toinen liike. Suunnitelmasi pysyy samana.
+1619	Vaihda tämä liike
+1620	Laite varattu? Käytä toista, vain tänään.
+1621	Vaihdettu tälle päivälle
+1622	Treenin aikana napauta ✓ jokaisen sarjan jälkeen. Lepoajastin käynnistyy itse ja piippaa, kun on seuraavan sarjan aika. Näyttö pysyy päällä ja painot nousevat, kun vahvistut. Jos laite on varattu, napauta liikkeen ⋯ ja valitse Vaihda tämä liike.

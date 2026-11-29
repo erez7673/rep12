@@ -1,0 +1,5 @@
+1618	Wähle für heute eine andere Übung. Dein Plan bleibt gleich.
+1619	Diese Übung tauschen
+1620	Gerät besetzt? Nimm ein anderes, nur für heute.
+1621	Für heute getauscht
+1622	Während des Trainings tippst du nach jedem Satz auf ✓. Der Pausentimer startet von selbst und piept, wenn der nächste Satz dran ist. Der Bildschirm bleibt an, und die Gewichte steigen, wenn du stärker wirst. Ist ein Gerät besetzt, tippe bei der Übung auf ⋯ und wähle „Diese Übung tauschen“.

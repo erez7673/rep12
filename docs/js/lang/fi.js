@@ -1613,4 +1613,9 @@ export default {
   1615: "Näytä kaikki liikkeet",
   1616: "Vaihda mihin tahansa liikkeeseen",
   1617: "Katso, miten liike tehdään, vaihda se toiseen samoille lihaksille tai poista se tältä päivältä. Kehonpainoliikkeissä näet myös helpomman ja vaikeamman tason. Kun kaikki sarjat käyvät helpoiksi, esiin tulee Seuraava taso -painike. Napauta Näytä kaikki liikkeet vaihtaaksesi mihin tahansa liikkeeseen, ei vain samoille lihaksille.",
+  1618: "Valitse tälle päivälle toinen liike. Suunnitelmasi pysyy samana.",
+  1619: "Vaihda tämä liike",
+  1620: "Laite varattu? Käytä toista, vain tänään.",
+  1621: "Vaihdettu tälle päivälle",
+  1622: "Treenin aikana napauta ✓ jokaisen sarjan jälkeen. Lepoajastin käynnistyy itse ja piippaa, kun on seuraavan sarjan aika. Näyttö pysyy päällä ja painot nousevat, kun vahvistut. Jos laite on varattu, napauta liikkeen ⋯ ja valitse Vaihda tämä liike.",
 };

@@ -1613,4 +1613,9 @@ export default {
   1615: "Visa alla övningar",
   1616: "Byt mot valfri övning",
   1617: "Se hur övningen görs, byt den mot en annan för samma muskler eller ta bort den från den här dagen. Kroppsviktsövningar visar också ett lättare och ett svårare steg. När alla set blir lätta visas knappen Nästa steg. Tryck på Visa alla övningar för att byta mot vilken övning som helst, inte bara för samma muskler.",
+  1618: "Välj en annan övning för idag. Din plan förblir densamma.",
+  1619: "Byt ut den här övningen",
+  1620: "Maskinen upptagen? Använd en annan, bara för idag.",
+  1621: "Utbytt för idag",
+  1622: "Under passet trycker du på ✓ efter varje set. Vilotimern startar av sig själv och piper när det är dags för nästa set. Skärmen förblir på och vikterna ökar när du blir starkare. Om en maskin är upptagen, tryck på ⋯ vid övningen och välj Byt ut den här övningen.",
 };

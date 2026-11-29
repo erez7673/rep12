@@ -1613,4 +1613,9 @@ export default {
   1615: "Mostra tutti gli esercizi",
   1616: "Sostituisci con qualsiasi esercizio",
   1617: "Guarda come si fa l'esercizio, sostituiscilo con un altro per gli stessi muscoli o toglilo da questo giorno. Gli esercizi a corpo libero mostrano anche un livello più facile e uno più difficile. Quando tutte le serie diventano facili, compare il pulsante Sali di livello. Tocca Mostra tutti gli esercizi per sostituirlo con uno qualsiasi, non solo per gli stessi muscoli.",
+  1618: "Scegli un altro esercizio per oggi. Il tuo piano resta invariato.",
+  1619: "Cambia questo esercizio",
+  1620: "Macchina occupata? Usane un'altra, solo per oggi.",
+  1621: "Cambiato per oggi",
+  1622: "Durante l'allenamento, tocca ✓ dopo ogni serie. Il timer del recupero parte da solo e suona quando è ora della serie successiva. Lo schermo resta acceso e i pesi aumentano man mano che diventi più forte. Se una macchina è occupata, tocca ⋯ sull'esercizio e scegli Cambia questo esercizio.",
 };

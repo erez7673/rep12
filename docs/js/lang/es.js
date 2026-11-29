@@ -1613,4 +1613,9 @@ export default {
   1615: "Ver todos los ejercicios",
   1616: "Cambiar por cualquier ejercicio",
   1617: "Mira cómo se hace el ejercicio, cámbialo por otro para los mismos músculos o quítalo de este día. Los ejercicios con peso corporal también muestran un nivel más fácil y uno más difícil. Cuando todas las series resulten fáciles, aparece el botón Subir de nivel. Toca Ver todos los ejercicios para cambiarlo por cualquiera, no solo por los mismos músculos.",
+  1618: "Elige otro ejercicio para hoy. Tu plan no cambia.",
+  1619: "Cambiar este ejercicio",
+  1620: "¿Máquina ocupada? Usa otra, solo por hoy.",
+  1621: "Cambiado por hoy",
+  1622: "Durante el entrenamiento, toca ✓ después de cada serie. El temporizador de descanso empieza solo y suena cuando toca la siguiente serie. La pantalla se queda encendida y los pesos suben a medida que te fortaleces. Si una máquina está ocupada, toca ⋯ en el ejercicio y elige Cambiar este ejercicio.",
 };

@@ -55,7 +55,7 @@ const STEPS = [
   { sec: 'Workout day', route: dayRoute, sel: '.exlist [data-act="move-open"]', title: 'Change the order', text: 'Move an exercise up or down in the workout.' },
   { sec: 'Workout day', route: dayRoute, sel: '.exlist [data-act="ex-menu"]', title: 'Swap or remove', text: 'See how to do the exercise, swap it for another one for the same muscles, or remove it from this day. Body-weight exercises also show an easier and a harder step. When every set gets easy, a Level up button appears. Tap Show all exercises to swap for any exercise, not only the same muscles.' },
   { sec: 'Workout day', route: dayRoute, sel: '[data-act="cardio-open"]', title: 'Cardio finisher', text: 'Optional cardio at the end of the workout. Tap to choose the machine and the minutes, or leave it out.' },
-  { sec: 'Workout day', route: dayRoute, sel: '[data-act="start-day"]', fixed: true, title: 'Start the workout', text: 'During the workout, tap ✓ after each set. The rest timer starts by itself and beeps when it\'s time for the next set. The screen stays on, and the weights go up as you get stronger.' },
+  { sec: 'Workout day', route: dayRoute, sel: '[data-act="start-day"]', fixed: true, title: 'Start the workout', text: 'During the workout, tap ✓ after each set. The rest timer starts by itself and beeps when it\'s time for the next set. The screen stays on, and the weights go up as you get stronger. If a machine is taken, tap ⋯ on the exercise and choose Swap this exercise.' },
 
   // ── Exercises ──
   { sec: 'Exercises', route: '#/exercises', sel: '#nav a[href="#/exercises"]', fixed: true, title: 'The Exercises tab', text: 'All the exercises in the app, with how-to videos.' },

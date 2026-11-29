@@ -629,26 +629,30 @@ export function suggest(p, ex, rx, week, at) {
 export const editKey = (week, dayIdx, exId) => `${week}-${dayIdx}-${exId}`;
 
 // Builds the concrete session (what the workout screen runs) for a plan day.
+// One exercise of a workout with its sets, reps, weight and rest for that week and day.
+export function sessionItem(p, exId, week, dayIdx) {
+  const day = p.plan.days[dayIdx];
+  const ex = exById(exId);
+  if (!ex) return null;
+  const rx = prescribe(p.stats, ex, week, p.plan.restScale || 1, tplRx(p.plan), isCustom(p.plan));
+  const sg = suggest(p, ex, rx, week, day.at);
+  const edit = p.plan.edits?.[editKey(week, dayIdx, ex.id)];
+  const sets = Array.from({ length: rx.sets }, (_, k) => {
+    const e = edit?.[k];
+    return { reps: e?.reps ?? sg.reps, kg: e?.kg ?? sg.kg, done: false };
+  });
+  return {
+    exId: ex.id, name: ex.name, unit: ex.unit, rest: rx.rest, assist: ex.assist,
+    target: { reps: rx.reps, kg: sg.kg }, note: edit ? t('Edited by you') : sg.note, estimated: sg.estimated && !edit, ...(sg.next ? { next: sg.next } : {}),
+    sets,
+  };
+}
+
 export function buildSession(p, week, dayIdx) {
   const day = p.plan.days[dayIdx];
   const st = p.stats;
   const budget = sessionBudget(st);
-  const items = day.items.map(it => {
-    const ex = exById(it.exId);
-    if (!ex) return null;
-    const rx = prescribe(st, ex, week, p.plan.restScale || 1, tplRx(p.plan), isCustom(p.plan));
-    const sg = suggest(p, ex, rx, week, day.at);
-    const edit = p.plan.edits?.[editKey(week, dayIdx, ex.id)];
-    const sets = Array.from({ length: rx.sets }, (_, k) => {
-      const e = edit?.[k];
-      return { reps: e?.reps ?? sg.reps, kg: e?.kg ?? sg.kg, done: false };
-    });
-    return {
-      exId: ex.id, name: ex.name, unit: ex.unit, rest: rx.rest, assist: ex.assist,
-      target: { reps: rx.reps, kg: sg.kg }, note: edit ? t('Edited by you') : sg.note, estimated: sg.estimated && !edit, ...(sg.next ? { next: sg.next } : {}),
-      sets,
-    };
-  }).filter(Boolean);
+  const items = day.items.map(it => sessionItem(p, it.exId, week, dayIdx)).filter(Boolean);
 
   // Warm-up: a timed cardio machine the user picks (same for every day), then a short mobility routine.
   const wp = warmPref(p, day.at);
@@ -708,11 +712,14 @@ export function planProgress(plan) {
 
 // Every exercise for the same muscle area as the item (on in Gym Setup, safe for the profile's injuries),
 // the same kind of movement first. With `all`, the whole library (same area still first).
-export function swapOptions(stats, plan, dayIdx, itemIdx, all = false) {
+// `ref` ({exId, pat}) names the exercise to replace when it is not in the plan day (a workout in progress);
+// `skip` lists more exercise ids to leave out (the ones already in that workout).
+export function swapOptions(stats, plan, dayIdx, itemIdx, all = false, ref = null, skip = []) {
   const day = plan.days[dayIdx];
-  const it = day.items[itemIdx];
+  const it = ref || day.items[itemIdx];
   const area = itemArea(day, it);
-  const inDay = new Set(day.items.map(i => i.exId));
+  const inDay = new Set([...day.items.map(i => i.exId), ...skip]);
+  if (ref) inDay.delete(ref.exId);
   const inj = stats.injuries || [], no = stats.dislikes || [];
   const pats = AREAS[area]?.pats || [];
   const at = day.at;

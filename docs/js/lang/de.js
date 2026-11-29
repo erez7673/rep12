@@ -1613,4 +1613,9 @@ export default {
   1615: "Alle Übungen anzeigen",
   1616: "Gegen eine beliebige Übung tauschen",
   1617: "Sieh dir an, wie die Übung geht, tausche sie gegen eine andere für dieselben Muskeln oder entferne sie von diesem Tag. Bei Körpergewichtsübungen siehst du auch eine leichtere und eine schwerere Stufe. Wenn alle Sätze leicht werden, erscheint der Knopf „Nächste Stufe“. Tippe auf „Alle Übungen anzeigen“, um gegen jede Übung zu tauschen, nicht nur für dieselben Muskeln.",
+  1618: "Wähle für heute eine andere Übung. Dein Plan bleibt gleich.",
+  1619: "Diese Übung tauschen",
+  1620: "Gerät besetzt? Nimm ein anderes, nur für heute.",
+  1621: "Für heute getauscht",
+  1622: "Während des Trainings tippst du nach jedem Satz auf ✓. Der Pausentimer startet von selbst und piept, wenn der nächste Satz dran ist. Der Bildschirm bleibt an, und die Gewichte steigen, wenn du stärker wirst. Ist ein Gerät besetzt, tippe bei der Übung auf ⋯ und wähle „Diese Übung tauschen“.",
 };

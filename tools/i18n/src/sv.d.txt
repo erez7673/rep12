@@ -1,0 +1,5 @@
+1618	Välj en annan övning för idag. Din plan förblir densamma.
+1619	Byt ut den här övningen
+1620	Maskinen upptagen? Använd en annan, bara för idag.
+1621	Utbytt för idag
+1622	Under passet trycker du på ✓ efter varje set. Vilotimern startar av sig själv och piper när det är dags för nästa set. Skärmen förblir på och vikterna ökar när du blir starkare. Om en maskin är upptagen, tryck på ⋯ vid övningen och välj Byt ut den här övningen.

@@ -21,7 +21,7 @@ const EQ_STILL = {
   bike: 'bike', 'bike-upright': 'upright-bike',
 };
 // Equipment with our own product picture (white background) in media/equip/.
-const EQ_PHOTO = new Set(['kettlebells', 'decline-bench', 'ab-machine', 'rotary-torso',
+const EQ_PHOTO = new Set(['kettlebells', 'decline-bench', 'rotary-torso',
   'treadmill', 'elliptical', 'stair-climber', 'bike', 'bike-upright', 'rower']);
 
 const sexKey = () => profile()?.stats?.sex === 'male' ? 'm' : 'f';

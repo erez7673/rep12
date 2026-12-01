@@ -24,6 +24,7 @@ const GRIP_NEAR = { handles: ['pad-arms', 'cable'], 'pad-arms': ['handles'], cab
 export function matchExercises(a) {
   const scored = [];
   for (const e of EXERCISES) {
+    if (e.retired) continue;
     if (a.mot && e.mot !== a.mot) continue;
     let s = 6;
     if (a.pos && e.pos === a.pos) s += 2;

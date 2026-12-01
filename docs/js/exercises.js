@@ -22,7 +22,7 @@ const E = (id, name, eq, pat, m, o = {}) => ({
   id, name, eq, pat, m,
   s: o.s || [], pos: o.pos || 'standing', grip: o.grip || 'none', mot: o.mot || '',
   iso: !!o.iso, lvl: o.lvl || 1, avoid: o.avoid || [], load: o.load ?? 0, inc: o.inc ?? 2.5,
-  unit: o.unit || 'reps', assist: !!o.assist, perHand: !!o.perHand, home: !!o.home,
+  unit: o.unit || 'reps', assist: !!o.assist, perHand: !!o.perHand, home: !!o.home, retired: !!o.retired,
   steps: o.steps || [], tip: o.tip || '',
 });
 
@@ -330,13 +330,13 @@ export const EXERCISES = [
   E('cable-crunch', 'Kneeling Cable Crunch', 'cable-single|cable-crossover|lat-pulldown', 'core', 'core', {
     pos: 'kneeling', grip: 'cable', mot: 'core-flex', load: 0.3, inc: 2.5,
     steps: ['Set a high pulley with the rope. Kneel facing it, rope beside your head.', 'Keep your hips still.', 'Crunch down, bringing your elbows toward your knees.', 'Return slowly.'] }),
-  E('woodchop', 'Wood Choppers (Cable)', 'cable-single|cable-crossover', 'core', 'core', {
+  E('woodchop', 'Wood Choppers (Cable)', 'cable-single|cable-crossover', 'core', 'core', { retired: true,
     s: ['shoulders'], pos: 'standing', grip: 'cable', mot: 'core-rotate', load: 0.1, inc: 2.5,
     steps: ['Set a pulley high. Stand side-on, hold the handle with both hands.', 'Pull diagonally down across your body to the opposite hip.', 'Rotate through your torso and pivot your back foot.', 'Return slowly. Do all reps, then switch sides.'] }),
   E('db-woodchop', 'Dumbbell Wood Choppers', 'dumbbells', 'core', 'core', {
     s: ['shoulders'], pos: 'standing', grip: 'dumbbell', mot: 'core-rotate', load: 0.08, inc: 2,
     steps: ['Hold one dumbbell with both hands above one shoulder.', 'Chop it diagonally down to the opposite hip, rotating your torso.', 'Bend your knees slightly at the bottom.', 'Return to the start. Do all reps, then switch.'] }),
-  E('pallof', 'Pallof Press', 'cable-single|cable-crossover', 'core', 'core', {
+  E('pallof', 'Pallof Press', 'cable-single|cable-crossover', 'core', 'core', { retired: true,
     pos: 'standing', grip: 'cable', mot: 'hold', load: 0.08, inc: 2.5,
     steps: ['Set a pulley at chest height. Stand side-on, hold the handle at your chest.', 'Step away so the cable is tight.', 'Press the handle straight out in front, resisting the pull.', 'Bring it back to your chest. Do all reps, then switch.'] }),
   E('dead-bug', 'Dead Bug', 'none', 'core', 'core', {
@@ -346,13 +346,13 @@ export const EXERCISES = [
     pos: 'lying', grip: 'pad-legs', mot: 'core-flex', lvl: 2, avoid: ['lowerback', 'neck'], load: 0,
     steps: ['Sit on the decline bench and hook your feet under the foot rollers.', 'Lie back until your back is on the pad, hands crossed on your chest.', 'Breathe out and curl up all the way until your upper body is upright.', 'Lower slowly, one vertebra at a time, without dropping back.'],
     tip: 'Too hard? Set a lower angle or reach your arms forward. Harder: hands by your ears, or hold a weight plate on your chest.' }),
-  E('ab-machine', 'Ab Crunch Machine', 'ab-machine', 'core', 'core', {
+  E('ab-machine', 'Ab Crunch Machine', 'ab-machine', 'core', 'core', { retired: true,
     pos: 'seated', grip: 'handles', mot: 'core-flex', load: 0.3, inc: 5,
     steps: ['Adjust the seat, hold the handles or place arms on the pads.', 'Curl your torso forward and down.', 'Squeeze your abs.', 'Return slowly.'] }),
   E('rotary-torso', 'Rotary Torso Machine', 'rotary-torso', 'core', 'core', {
     pos: 'seated', grip: 'handles', mot: 'core-rotate', iso: true, avoid: ['lowerback'], load: 0.25, inc: 5,
     steps: ['Sit facing the handles and set the start angle to one side.', 'Brace your legs against the pads and hold the handles.', 'Turn your upper body slowly to the other side.', 'Return slowly. Do all reps, then switch sides.'], tip: 'Move slowly and keep the range comfortable for your back.' }),
-  E('farmer-carry', 'Farmer\'s Carry', 'dumbbells', 'core', 'core', {
+  E('farmer-carry', 'Farmer\'s Carry', 'dumbbells', 'core', 'core', { retired: true,
     s: ['traps', 'forearms'], pos: 'standing', grip: 'dumbbell', mot: 'carry', unit: 'sec', perHand: true, load: 0.35, inc: 2,
     steps: ['Pick up heavy dumbbells, one in each hand.', 'Stand tall, shoulders back.', 'Walk with short, steady steps for the time shown.', 'Put the weights down carefully.'] }),
 

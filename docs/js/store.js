@@ -79,7 +79,8 @@ export function isAvailable(ex, at) {
   return ex.eq.split('|').some(alt => alt.split('+').every(id => eqAt(id, at)));
 }
 
-export function allExercises() { return [...EXERCISES, ...state.gym.customEx]; }
+// Retired exercises (taken out of the app) are never offered; exById still finds them for old plans and history.
+export function allExercises() { return [...EXERCISES.filter(e => !e.retired), ...state.gym.customEx]; }
 
 const exCache = new Map();
 export function exById(id) {

@@ -101,11 +101,11 @@ const TPL_DAYS = {
   // Seated days: every exercise is done sitting on a machine seat or bench (or lying on a bench), with no standing
   // and no floor work, for wheelchair users and people with balance or leg limitations. Legs only on machines, day B.
   seatA: [['machine-chest-press', 'plate-chest-press', 'db-bench'], ['machine-row', 'seated-cable-row', 'plate-row'],
-    ['machine-shoulder-press', 'db-shoulder-press'], ['preacher-curl', 'incline-db-curl'], ['triceps-machine', 'db-overhead-ext'], ['ab-machine', 'rotary-torso']],
+    ['machine-shoulder-press', 'db-shoulder-press'], ['preacher-curl', 'incline-db-curl'], ['triceps-machine', 'db-overhead-ext'], ['rotary-torso']],
   seatB: [['lat-pulldown', 'close-pulldown'], ['pec-deck', 'machine-chest-press', 'db-fly'], ['reverse-pec-deck', 'incline-db-row'],
-    ['leg-extension', 'leg-press'], ['leg-curl', 'hip-thrust-machine'], ['rotary-torso', 'ab-machine']],
+    ['leg-extension', 'leg-press'], ['leg-curl', 'hip-thrust-machine'], ['rotary-torso']],
   seatC: [['plate-incline-press', 'db-incline', 'smith-incline'], ['seated-cable-row', 'crossover-row', 'machine-row'],
-    ['arnold-press', 'machine-shoulder-press', 'db-shoulder-press'], ['incline-db-curl', 'preacher-curl'], ['db-overhead-ext', 'triceps-machine', 'skull-crusher'], ['ab-machine', 'rotary-torso']],
+    ['arnold-press', 'machine-shoulder-press', 'db-shoulder-press'], ['incline-db-curl', 'preacher-curl'], ['db-overhead-ext', 'triceps-machine', 'skull-crusher'], ['rotary-torso']],
 };
 // Exercises done sitting on a seat or bench, or lying on a bench (never on the floor or standing), for seated plans.
 const FLOOR = ['pushup', 'glute-bridge', 'plank', 'side-plank', 'dead-bug', 'decline-situp', 'bench-dip', 'hip-thrust', 'smith-hip-thrust', 'rower'];
@@ -178,7 +178,7 @@ function resolveSlot(st, ids, taken, seated = false) {
   const inj = st.injuries || [], no = st.dislikes || [];
   for (const id of ids) {
     const e = exById(id);
-    if (e && isAvailable(e) && !taken.includes(id) && !no.includes(id) && !e.avoid.some(a => inj.includes(a))) return e;
+    if (e && !e.retired && isAvailable(e) && !taken.includes(id) && !no.includes(id) && !e.avoid.some(a => inj.includes(a))) return e;
   }
   const pat = exById(ids[0])?.pat;
   return pat ? candidates({ ...st, level: 'beginner' }, pat, taken).filter(e => !seated || isSeatedEx(e))[0] || null : null;
@@ -490,6 +490,30 @@ export function applyProfileAreas(p) {
     const want = (p.stats.dayAreas?.[d] || []).filter(k => AREAS[k]);
     if (want.length && want.join() !== (day.muscles || []).join()) { setDayAreas(p, d, want, 'profile' + d); changed = true; }
     if (sortDay(day)) changed = true;
+  });
+  return changed;
+}
+
+// Takes exercises that were removed from the app out of a plan: each is swapped for another exercise of the same
+// muscle area (the first suitable one, so both phones get the same result), or dropped when nothing fits.
+// The lists kept for the other places (day.alt) just lose them.
+export function dropRetired(p) {
+  if (!p.plan) return false;
+  let changed = false;
+  const gone = (id) => exById(id)?.retired;
+  p.plan.days.forEach((day, d) => {
+    for (let i = 0; i < day.items.length; i++) {
+      if (!gone(day.items[i].exId)) continue;
+      const to = swapOptions(p.stats, p.plan, d, i).find(e => !e.retired);
+      if (to) day.items[i] = { exId: to.id, pat: to.pat }; else day.items.splice(i--, 1);
+      changed = true;
+    }
+    for (const place of Object.keys(day.alt || {})) {
+      const keep = day.alt[place].items.filter(it => !gone(it.exId));
+      if (keep.length !== day.alt[place].items.length) { changed = true; if (keep.length) day.alt[place].items = keep; else delete day.alt[place]; }
+    }
+    if (day.alt && !Object.keys(day.alt).length) delete day.alt;
+    if (changed) sortDay(day);
   });
   return changed;
 }

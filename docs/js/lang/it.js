@@ -1618,4 +1618,10 @@ export default {
   1620: "Macchina occupata? Usane un'altra, solo per oggi.",
   1621: "Cambiato per oggi",
   1622: "Durante l'allenamento, tocca ✓ dopo ogni serie. Il timer del recupero parte da solo e suona quando è ora della serie successiva. Lo schermo resta acceso e i pesi aumentano man mano che diventi più forte. Se una macchina è occupata, tocca ⋯ sull'esercizio e scegli Cambia questo esercizio.",
+  1623: "Kickback per tricipiti con manubrio",
+  1624: "Appoggia un ginocchio e la mano dello stesso lato su una panca, con la schiena dritta, e tieni un manubrio leggero nell'altra mano.",
+  1625: "Solleva il braccio lungo il corpo, con il gomito piegato a 90°, e tienilo fermo.",
+  1626: "Distendi il gomito e porta il manubrio all'indietro finché il braccio è dritto.",
+  1627: "Contrai i tricipiti, poi piega lentamente il gomito fino a 90°. Fai tutte le ripetizioni, poi cambia braccio.",
+  1628: "Usa un peso leggero. Si muove solo l'avambraccio, la parte alta del braccio resta ferma.",
 };

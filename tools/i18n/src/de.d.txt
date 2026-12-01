@@ -3,3 +3,9 @@
 1620	Gerät besetzt? Nimm ein anderes, nur für heute.
 1621	Für heute getauscht
 1622	Während des Trainings tippst du nach jedem Satz auf ✓. Der Pausentimer startet von selbst und piept, wenn der nächste Satz dran ist. Der Bildschirm bleibt an, und die Gewichte steigen, wenn du stärker wirst. Ist ein Gerät besetzt, tippe bei der Übung auf ⋯ und wähle „Diese Übung tauschen“.
+1623	Trizeps-Kickback mit Kurzhantel
+1624	Stütze ein Knie und die gleichseitige Hand auf eine Bank, halte den Rücken gerade und nimm in die andere Hand eine leichte Kurzhantel.
+1625	Hebe den Oberarm seitlich am Körper an, den Ellbogen im 90°-Winkel gebeugt, und halte ihn ruhig.
+1626	Strecke den Ellbogen und bewege die Kurzhantel nach hinten, bis der Arm gestreckt ist.
+1627	Spanne den Trizeps an und beuge den Ellbogen dann langsam zurück auf 90°. Mache alle Wiederholungen und wechsle dann den Arm.
+1628	Nimm ein leichtes Gewicht. Nur der Unterarm bewegt sich, der Oberarm bleibt ruhig.

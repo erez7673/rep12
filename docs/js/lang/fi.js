@@ -1618,4 +1618,10 @@ export default {
   1620: "Laite varattu? Käytä toista, vain tänään.",
   1621: "Vaihdettu tälle päivälle",
   1622: "Treenin aikana napauta ✓ jokaisen sarjan jälkeen. Lepoajastin käynnistyy itse ja piippaa, kun on seuraavan sarjan aika. Näyttö pysyy päällä ja painot nousevat, kun vahvistut. Jos laite on varattu, napauta liikkeen ⋯ ja valitse Vaihda tämä liike.",
+  1623: "Ojentajan ojennus käsipainolla (kickback)",
+  1624: "Tue yksi polvi ja samanpuoleinen käsi penkille, selkä suorana, ja pidä kevyttä käsipainoa toisessa kädessä.",
+  1625: "Nosta olkavarsi kehon viereen, kyynärpää 90 asteen kulmaan, ja pidä se paikallaan.",
+  1626: "Suorista kyynärpää ja vie käsipainoa taaksepäin, kunnes käsi on suora.",
+  1627: "Purista ojentajaa ja taivuta sitten kyynärpää hitaasti takaisin 90 asteeseen. Tee kaikki toistot ja vaihda sitten kättä.",
+  1628: "Käytä kevyttä painoa. Vain kyynärvarsi liikkuu, olkavarsi pysyy paikallaan.",
 };

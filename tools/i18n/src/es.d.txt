@@ -3,3 +3,9 @@
 1620	¿Máquina ocupada? Usa otra, solo por hoy.
 1621	Cambiado por hoy
 1622	Durante el entrenamiento, toca ✓ después de cada serie. El temporizador de descanso empieza solo y suena cuando toca la siguiente serie. La pantalla se queda encendida y los pesos suben a medida que te fortaleces. Si una máquina está ocupada, toca ⋯ en el ejercicio y elige Cambiar este ejercicio.
+1623	Patada trasera de tríceps con mancuerna
+1624	Apoya una rodilla y la mano del mismo lado en un banco, con la espalda recta, y sostén una mancuerna ligera con la otra mano.
+1625	Sube el brazo pegado al cuerpo, con el codo doblado a 90°, y mantenlo quieto.
+1626	Estira el codo y mueve la mancuerna hacia atrás hasta que el brazo quede recto.
+1627	Aprieta el tríceps y luego dobla el codo despacio hasta 90°. Haz todas las repeticiones y cambia de brazo.
+1628	Usa poco peso. Solo se mueve el antebrazo; la parte superior del brazo queda quieta.

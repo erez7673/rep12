@@ -1618,4 +1618,10 @@ export default {
   1620: "Maskinen upptagen? Använd en annan, bara för idag.",
   1621: "Utbytt för idag",
   1622: "Under passet trycker du på ✓ efter varje set. Vilotimern startar av sig själv och piper när det är dags för nästa set. Skärmen förblir på och vikterna ökar när du blir starkare. Om en maskin är upptagen, tryck på ⋯ vid övningen och välj Byt ut den här övningen.",
+  1623: "Triceps kickback med hantel",
+  1624: "Stöd ett knä och handen på samma sida mot en bänk, med rak rygg, och håll en lätt hantel i den andra handen.",
+  1625: "Lyft överarmen längs kroppen med armbågen böjd 90° och håll den stilla.",
+  1626: "Sträck armbågen och för hanteln bakåt tills armen är rak.",
+  1627: "Spänn triceps och böj sedan armbågen långsamt tillbaka till 90°. Gör alla repetitioner och byt sedan arm.",
+  1628: "Använd lätt vikt. Bara underarmen rör sig, överarmen hålls stilla.",
 };

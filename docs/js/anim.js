@@ -197,6 +197,8 @@ const VIDEOS = new Set([
   // Batch 9
   'cable-fly-low', 'cable-fly-high', 'incline-db-fly', 'smith-split-squat', 'plank', 'side-plank',
   'knee-raise', 'hanging-leg-raise', 'cable-crunch', 'dead-bug',
+  // Batch 10 (December 2026)
+  'rower', 'treadmill-intervals', 'incline-walk', 'elliptical', 'stair-climber', 'bike', 'upright-bike',
 ]);
 
 export const hasClip = (id) => VIDEOS.has(id);

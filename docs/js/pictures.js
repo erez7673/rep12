@@ -17,6 +17,8 @@ const EQ_STILL = {
   'chest-press-machine': 'machine-chest-press', 'pec-deck': 'pec-deck', 'row-machine': 'machine-row',
   'leg-extension': 'leg-extension', 'leg-curl': 'leg-curl', 'triceps-machine': 'triceps-machine',
   'shoulder-press-machine': 'machine-shoulder-press', abductor: 'abductor', adductor: 'adductor', 'dip-station': 'assisted-dip',
+  rower: 'rower', treadmill: 'treadmill-intervals', elliptical: 'elliptical', 'stair-climber': 'stair-climber',
+  bike: 'bike', 'bike-upright': 'upright-bike',
 };
 // Equipment with our own product picture (white background) in media/equip/.
 const EQ_PHOTO = new Set(['kettlebells', 'decline-bench', 'ab-machine', 'rotary-torso',

@@ -1618,4 +1618,10 @@ export default {
   1620: "Aparelho ocupado? Use outro, só por hoje.",
   1621: "Trocado por hoje",
   1622: "Durante o treino, toque em ✓ após cada série. O cronômetro de descanso começa sozinho e apita quando é hora da próxima série. A tela fica ligada e as cargas sobem conforme você fica mais forte. Se um aparelho estiver ocupado, toque em ⋯ no exercício e escolha Trocar este exercício.",
+  1623: "Tríceps coice com halter",
+  1624: "Apoie um joelho e a mão do mesmo lado em um banco, com as costas retas, e segure um halter leve com a outra mão.",
+  1625: "Levante o braço junto ao corpo, com o cotovelo dobrado a 90°, e mantenha-o parado.",
+  1626: "Estenda o cotovelo e leve o halter para trás até o braço ficar reto.",
+  1627: "Contraia o tríceps e depois dobre o cotovelo devagar de volta a 90°. Faça todas as repetições e troque de braço.",
+  1628: "Use pouco peso. Só o antebraço se move; a parte de cima do braço fica parada.",
 };

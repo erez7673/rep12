@@ -196,6 +196,10 @@ export const EXERCISES = [
   E('db-overhead-ext', 'Seated Dumbbell Overhead Extension', 'dumbbells+bench-adj', 'triceps', 'triceps', {
     pos: 'seated', grip: 'dumbbell', mot: 'extend-arm', iso: true, avoid: ['elbow', 'shoulder'], load: 0.15, inc: 2,
     steps: ['Sit upright, hold one dumbbell with both hands above your head.', 'Keep elbows pointing up and close.', 'Lower the dumbbell behind your head.', 'Straighten your arms back up.'] }),
+  E('db-kickback', 'Dumbbell Triceps Kickback', 'dumbbells+bench-flat', 'triceps', 'triceps', {
+    pos: 'standing', grip: 'dumbbell', mot: 'extend-arm', iso: true, perHand: true, avoid: ['elbow', 'shoulder'], load: 0.05, inc: 1,
+    steps: ['Put one knee and the same-side hand on a bench, back flat, and hold a light dumbbell in the other hand.', 'Lift your upper arm up beside your body, elbow bent at 90°, and keep it still.', 'Straighten your elbow and move the dumbbell backwards until your arm is straight.', 'Squeeze your triceps, then bend the elbow slowly back to 90°. Do all reps, then switch arms.'],
+    tip: 'Go light. Only your forearm moves, the upper arm stays still.' }),
   E('skull-crusher', 'EZ-Bar Skull Crusher', 'ezbar+bench-flat', 'triceps', 'triceps', {
     pos: 'lying', grip: 'bar', mot: 'extend-arm', iso: true, lvl: 2, avoid: ['elbow'], load: 0.15, inc: 2.5,
     steps: ['Lie on a bench holding an EZ bar above your chest.', 'Keep upper arms still, bend elbows to lower the bar toward your forehead.', 'Stop just above your head.', 'Straighten the arms back up.'] }),

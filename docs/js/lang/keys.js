@@ -1618,4 +1618,10 @@ export const KEYS = {
   1620: "Machine taken? Use another one, just for today.",
   1621: "Swapped for today",
   1622: "During the workout, tap ✓ after each set. The rest timer starts by itself and beeps when it's time for the next set. The screen stays on, and the weights go up as you get stronger. If a machine is taken, tap ⋯ on the exercise and choose Swap this exercise.",
+  1623: "Dumbbell Triceps Kickback",
+  1624: "Put one knee and the same-side hand on a bench, back flat, and hold a light dumbbell in the other hand.",
+  1625: "Lift your upper arm up beside your body, elbow bent at 90°, and keep it still.",
+  1626: "Straighten your elbow and move the dumbbell backwards until your arm is straight.",
+  1627: "Squeeze your triceps, then bend the elbow slowly back to 90°. Do all reps, then switch arms.",
+  1628: "Go light. Only your forearm moves, the upper arm stays still.",
 };

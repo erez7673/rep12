@@ -34,6 +34,15 @@ _Last updated 2026-11-23 (night): six coaches with the Rep12 logo, full-screen c
 
 **Flow facts that cost time (full guide in `AI personal trainers/FLOW-PROMPTS.md`):** images cost no credits (daily limits); videos use Veo 3.1 Lite (10 credits, 8 s, 16:9); turn on **Return silent videos**; keep prompts to one simple action, no counts, no left/right words; a reference picture of another machine makes Flow copy its shape, so use none for machines without a clip.
 
+## Batch 10 progress (started 2026-12-01, credits back: 1200)
+
+- **Use the skill `.claude/skills/rep12-clip/SKILL.md`** (credit gate, exact prompt templates, failure fixes, checks). Accepted prompts and job ids go in `tools/clips/prompts-accepted.md`.
+- **Costs (quoted 2026-12-01):** image 0.75, 4 s video 4. One exercise, male and female, is about 10 credits without retries.
+- **Done: `rower`** (clips in `docs/media/anim/rower-m|f`, in `VIDEOS` and `EQ_STILL`; not committed yet). Wide machines: pad the half of the 21:9 pair to a square instead of cropping (the fan was cut off), align on the fan stand. The video came back as a full stroke ending on the start pose, so no bounce.
+- **Done 2026-12-01 (not committed yet): the 6 other cardio exercises** (`treadmill-intervals`, `incline-walk`, `elliptical`, `stair-climber`, `bike`, `upright-bike`), single still per machine, start = end, one cycle; the glow wording that works is in `skill` and `prompts-accepted.md`.
+- **Known flaw, left on purpose (user's decision 2026-12-01): `elliptical` (both clips)** – the near handle's lever ends in mid-air in some frames (the model cuts it off where it passes behind the body). One retry with "always one continuous piece" did not help (4 credits). Possible fix later: a new still with the near lever clearly in front of the body (about 10 credits, not guaranteed).
+- **Still to do:** `ab-machine`, `rotary-torso`, `woodchop`, `db-woodchop`, `pallof`, `farmer-carry`, `decline-situp`, `smith-calf`, `leg-press-calf`, and the new **`db-kickback`** (Dumbbell Triceps Kickback, added 2026-12-01 at the user's request, translated in all languages; one knee and the same-side hand on a flat bench, back flat, upper arm beside the body, forearm swings back until the elbow is straight; side view; the user's reference photo was a real person, so never use it as a picture reference, describe the pose in words).
+
 ## Where things stand
 
 - **Paused until next month (December 2026).** The Higgsfield credits ran out after batch 9. When they are refilled next month, we finish the remaining animations (batch 10, below).

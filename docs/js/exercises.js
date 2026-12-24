@@ -407,7 +407,7 @@ export const EXERCISES = [
   E('pike-pushup', 'Pike Push-Up', 'none', 'v-push', 'shoulders', { home: true, lvl: 2,
     s: ['triceps'], mot: 'push-up', avoid: ['wrist', 'shoulder'],
     steps: ['Start in a push-up, then walk your feet in and lift your hips high.', 'Bend your elbows and lower the top of your head towards the floor.', 'Push back up until your arms are straight.'] }),
-  E('elevated-pike-pushup', 'Feet-Up Pike Push-Up', 'furniture|bench-flat', 'v-push', 'shoulders', { home: true, lvl: 3,
+  E('elevated-pike-pushup', 'Feet-Up Pike Push-Up', 'furniture|bench-flat', 'v-push', 'shoulders', { retired: true, home: true, lvl: 3,
     s: ['triceps'], mot: 'push-up', avoid: ['wrist', 'shoulder', 'neck'],
     steps: ['Feet on a chair or sofa, hands on the floor, hips high.', 'Lower your head towards the floor between your hands.', 'Push back up with control.'],
     tip: 'A step towards the handstand push-up.' }),
@@ -523,7 +523,6 @@ export const EXERCISES = [
 // step (planner.js nextStep), and the exercise's ⋯ sheet offers the easier and harder steps.
 export const PROGRESSIONS = [
   ['wall-pushup', 'incline-pushup', 'knee-pushup', 'pushup', 'decline-pushup', 'archer-pushup'],
-  ['pike-pushup', 'elevated-pike-pushup'],
   ['chair-squat', 'air-squat', 'jump-squat'],
   ['bw-reverse-lunge', 'bw-bulgarian'],
   ['glute-bridge', 'sl-glute-bridge', 'couch-hip-thrust'],

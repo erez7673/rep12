@@ -86,3 +86,6 @@
 1714	Sdraiati sul pavimento, con il viso sollevato.
 1715	Solleva le braccia a Y, pollici in su. Poi a T e poi a W.
 1716	Muoviti lentamente, ogni lettera è una ripetizione.
+1717	Appoggia la sedia, il divano o la panca a un muro, così non può scivolare.
+1718	Mani a terra, piedi sulla sedia, sul divano o sulla panca.
+1719	Prima la sicurezza: la sedia deve stare contro un muro, così non scivola via.

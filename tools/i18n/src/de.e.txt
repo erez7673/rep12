@@ -86,3 +86,6 @@
 1714	Leg dich auf den Boden, das Gesicht angehoben.
 1715	Heb die Arme zu einem Y, Daumen nach oben. Dann ein T und dann ein W.
 1716	Beweg dich langsam, jeder Buchstabe ist eine Wiederholung.
+1717	Schieb den Stuhl, das Sofa oder die Bank an eine Wand, damit nichts wegrutschen kann.
+1718	Hände auf dem Boden, Füße auf dem Stuhl, dem Sofa oder der Bank.
+1719	Sicherheit zuerst: Der Stuhl muss an einer Wand stehen, damit er nicht wegrutscht.

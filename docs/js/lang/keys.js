@@ -1712,4 +1712,7 @@ export const KEYS = {
   1714: "Lie on the floor, with your face lifted.",
   1715: "Lift your arms into a Y, thumbs up. Then a T, and then a W.",
   1716: "Move slowly, each letter is one rep.",
+  1717: "Push the chair, sofa or bench against a wall so it cannot slide.",
+  1718: "Hands on the floor, feet up on the chair, sofa or bench.",
+  1719: "Safety first: the chair must stand against a wall, so it cannot slide away.",
 };

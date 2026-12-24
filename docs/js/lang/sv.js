@@ -1712,4 +1712,7 @@ export default {
   1714: "Ligg på golvet med ansiktet lyft.",
   1715: "Lyft armarna till ett Y med tummarna upp. Sedan ett T och sedan ett W.",
   1716: "Rör dig långsamt, varje bokstav är en repetition.",
+  1717: "Skjut stolen, soffan eller bänken mot en vägg så att den inte kan glida.",
+  1718: "Händerna i golvet, fötterna på stolen, soffan eller bänken.",
+  1719: "Säkerheten först: stolen måste stå mot en vägg så att den inte glider iväg.",
 };

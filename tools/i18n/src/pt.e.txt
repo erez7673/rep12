@@ -86,3 +86,6 @@
 1714	Deite no chão, com o rosto levantado.
 1715	Levante os braços em Y, polegares para cima. Depois em T e depois em W.
 1716	Mova-se devagar, cada letra é uma repetição.
+1717	Encoste a cadeira, o sofá ou o banco em uma parede para não deslizar.
+1718	Mãos no chão, pés sobre a cadeira, o sofá ou o banco.
+1719	Segurança em primeiro lugar: a cadeira precisa estar encostada em uma parede para não escorregar.

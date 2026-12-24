@@ -1712,4 +1712,7 @@ export default {
   1714: "Makaa lattialla kasvot ylhäällä.",
   1715: "Nosta kädet Y-asentoon, peukalot ylöspäin. Sitten T ja sitten W.",
   1716: "Liiku hitaasti, jokainen kirjain on yksi toisto.",
+  1717: "Työnnä tuoli, sohva tai penkki seinää vasten, jotta se ei pääse liukumaan.",
+  1718: "Kädet lattialla, jalat tuolin, sohvan tai penkin päällä.",
+  1719: "Turvallisuus ensin: tuolin on oltava seinää vasten, jotta se ei liu'u pois.",
 };

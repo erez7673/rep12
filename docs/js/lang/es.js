@@ -1712,4 +1712,7 @@ export default {
   1714: "Túmbate en el suelo, con la cara levantada.",
   1715: "Levanta los brazos en forma de Y, pulgares arriba. Luego en T y luego en W.",
   1716: "Muévete despacio, cada letra es una repetición.",
+  1717: "Pega la silla, el sofá o el banco a una pared para que no pueda deslizarse.",
+  1718: "Manos en el suelo, pies sobre la silla, el sofá o el banco.",
+  1719: "La seguridad primero: la silla debe estar pegada a una pared para que no se deslice.",
 };

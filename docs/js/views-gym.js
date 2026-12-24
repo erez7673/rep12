@@ -10,6 +10,7 @@ import { hasAnim, hasClip, animHTML, startAnims } from './anim.js';
 import { PLACES, generatePlan, dayFocus, sessionBudget, warmPref, dayCap, sortDay, raiseDayCap, MAX_EX_PER_DAY, dayName } from './planner.js';
 import { t, toW, wUnit, unitText, listJoin } from './i18n.js';
 import { coachTipCard } from './coach.js';
+import { clipActions } from './clipplayer.js';
 import { homeEqList, openHomeEq } from './views-plan.js';
 import { rerender } from './app.js';
 import { scheduleSync } from './sync.js';
@@ -74,6 +75,8 @@ register({
   'lib-avail': (el) => { filter.availOnly = el.checked; rerender(); },
   'lib-at': (el) => { filter.at = el.dataset.at; rerender(); },
 });
+
+register(clipActions); // sound and restart buttons of the coach clips
 
 // ───────────── Exercise details ─────────────
 // "How to do it" as a pop-up (tap an exercise picture in a workout day or a running workout): the clip or drawing,

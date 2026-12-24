@@ -6,6 +6,8 @@
 // and the end of the effort (p = 1). Elbows and knees are worked out from that (two-joint inverse kinematics),
 // so the hands stay on the handles and the feet on the platform while the equipment moves.
 import { MUSCLES } from './exercises.js';
+import { hasCoachClip } from './homeclips.js';
+import { coachClipHTML, startCoachClips } from './clipplayer.js';
 import { esc, motionReduced } from './ui.js';
 import { t } from './i18n.js';
 
@@ -201,8 +203,8 @@ const VIDEOS = new Set([
   'rower', 'treadmill-intervals', 'incline-walk', 'elliptical', 'stair-climber', 'bike', 'upright-bike',
 ]);
 
-export const hasClip = (id) => VIDEOS.has(id);
-export const hasAnim = (id) => VIDEOS.has(id) || !!DEFS[id];
+export const hasClip = (id) => VIDEOS.has(id) || hasCoachClip(id);
+export const hasAnim = (id) => hasClip(id) || !!DEFS[id];
 
 // Where the effort is in the loop: push (1.1 s), hold, return slowly (1.6 s), pause.
 const ease = (x) => 0.5 - 0.5 * Math.cos(Math.PI * x);
@@ -223,6 +225,7 @@ export function svgFor(id, ex, p) {
 export function animHTML(ex, sex) {
   if (!hasAnim(ex.id)) return '';
   const leg = (cls, list) => list.map(m => `<span><i class="${cls}"></i>${esc(MUSCLES[m] || m)}</span>`).join('');
+  if (hasCoachClip(ex.id)) return coachClipHTML(ex, `<span class="legend">${leg('pri', [ex.m])}${leg('sec', ex.s || [])}</span>`);
   if (VIDEOS.has(ex.id)) {
     const f = `media/anim/${ex.id}-${sex === 'male' ? 'm' : 'f'}`;
     return `<figure class="anim vid">
@@ -239,6 +242,7 @@ export function animHTML(ex, sex) {
 
 // Runs every animation on the page; each one stops by itself when its element is removed.
 export function startAnims(exById) {
+  startCoachClips();
   for (const el of document.querySelectorAll('[data-anim]')) {
     if (el.dataset.running || motionReduced()) continue; // reduced motion: the first frame stays
     el.dataset.running = '1';

@@ -5,6 +5,7 @@ import { t } from './i18n.js';
 import { EXERCISES, MUSCLES, INJURIES, WARMUP, COOLDOWN, MOTIONS, TEMPLATES as EX_TEMPLATES, PATTERN_NAMES } from './exercises.js';
 import { GOALS, LEVELS, FOCUS, AREAS, TEMPLATES, TPL_PHASES, PLACES } from './planner.js';
 import { EQUIPMENT, EQUIP_CATS, HOME_EQUIP } from './equipment.js';
+import { CLIPS } from './homeclips.js';
 import { POSITIONS, GRIPS, FEEL } from './identify.js';
 
 // Calls fn(obj, key) for every translatable text field in the built-in data.
@@ -22,6 +23,7 @@ export function walkData(fn) {
   for (const e of EQUIPMENT) { fn(e, 'name'); fn(e, 'cat'); }
   for (const e of HOME_EQUIP) fn(e, 'name');
   for (const ex of EXERCISES) { fn(ex, 'name'); values(ex.steps); if (ex.tip) fn(ex, 'tip'); }
+  for (const c of Object.values(CLIPS)) c.cues.forEach(row => fn(row, 1)); // captions of the coach clips
 }
 
 const EN = new WeakMap(); // object → { key: English text }

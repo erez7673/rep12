@@ -1,0 +1,88 @@
+1629	Ääni päällä
+1630	Ääni pois
+1631	Alusta
+1632	Tekoälyllä luotu valmentaja
+1633	Kotiliikkeet valmentajan kanssa
+1634	Useimmissa kotiliikkeissä ilman välineitä Priya tai Kenji näyttää liikkeen ja selittää sen. Kytke puhe päälle napauttamalla "Ääni pois". He puhuvat englantia, mutta tekstitys on omalla kielelläsi.
+1635	Ponnista etummaisella jalalla ylös. Tee kaikki toistot ja vaihda sitten jalkaa.
+1636	Pysähdy, kun vartalosi on lähes vaakasuorassa, ja nouse takaisin pystyyn. Tee kaikki toistot ja vaihda sitten jalkaa.
+1637	Makaa lattialla vatsallasi kasvot ylhäällä.
+1638	Vie toinen polvi kohti rintaa ja vaihda sitten jalkaa tasaiseen tahtiin.
+1639	Tehdään tämä yhdessä!
+1640	Aloita punnerrusasennosta kädet hyvin leveällä.
+1641	Laskeudu kohti toista kättä ja pidä toinen käsivarsi suorana.
+1642	Punnerra sitten takaisin ylös.
+1643	Vaihda puolta joka toistolla.
+1644	Jatka, kunnes saat toistosi täyteen.
+1645	Etkö ole vielä aloittanut? Tule nyt mukaan!
+1646	Kädet lattialla, jalat tukevalla tuolilla.
+1647	Laske rinta kohti lattiaa.
+1648	Kädet yhdessä rinnan alla, peukalot ja sormet koskettavat toisiaan.
+1649	Laske rintaa, kyynärpäät lähellä vartaloa.
+1650	Makaa selälläsi ja nosta kädet, hartiat ja jalat.
+1651	Pysy paikallasi ja muista hengittää.
+1652	Liian vaikeaa? Koukista polvet.
+1653	Pidä asento, kunnes aika on täynnä.
+1654	Kädet tukevan pöydän reunalla, jalat takana.
+1655	Laske rinta pöydän reunaan.
+1656	Punnerra sitten takaisin ylös ja hengitä ulos.
+1657	Polvet lattialla, kädet hieman hartioita leveämmällä.
+1658	Laske rinta melkein lattiaan.
+1659	Pidä suora linja polvista päähän.
+1660	Nosta molemmat jalat, kunnes ne osoittavat suoraan ylös.
+1661	Laske ne sitten hitaasti.
+1662	Pidä alaselkä lattiassa.
+1663	Vie toinen polvi kohti rintaa.
+1664	Vaihda sitten jalkaa tasaiseen tahtiin.
+1665	Pidä lantio alhaalla ja selkä suorana.
+1666	Jatka, kunnes aika on täynnä.
+1667	Kädet ja jalat lattialla, lantio korkealla.
+1668	Koukista kyynärpäät ja laske päätä kohti lattiaa.
+1669	Pidä lantio korkealla koko ajan.
+1670	Kädet seinällä rinnan korkeudella, käsivarret suorina.
+1671	Koukista kyynärpäät ja vie rinta kohti seinää.
+1672	Punnerra sitten takaisin ja hengitä ulos.
+1673	Pidä vartalo suorassa linjassa.
+1674	Pysähdy, kun polvet ovat 90 asteen kulmassa.
+1675	Pidä selkä kiinni seinässä.
+1676	Pysy paikallasi ja hengitä hitaasti.
+1677	Nosta toinen jalka taaksesi tukevalle tuolille.
+1678	Ponnista etummaisella jalalla ylös.
+1679	Tee kaikki toistosi ja vaihda sitten jalkaa.
+1680	Seiso askelman reunalla kantapäät ilmassa, kädet seinää vasten.
+1681	Laske sitten kantapäät hitaasti.
+1682	Pidä polvet suorina.
+1683	Istu taaksepäin, kunnes kosketat kevyesti istuinta.
+1684	Ponnista sitten koko jalkapohjalla ja nouse ylös.
+1685	Käytä käsiä vain tarvittaessa.
+1686	Kyykisty rinta ylhäällä.
+1687	Laskeudu pehmeästi polvet koukussa.
+1688	Jatka sitten suoraan seuraavaan.
+1689	Seiso suorana, kädet sivuilla.
+1690	Hyppää jalat erilleen ja vie kädet pään yläpuolelle.
+1691	Hyppää sitten takaisin yhteen.
+1692	Pidä tasainen tahti.
+1693	Seiso suorana ja ota iso askel taaksepäin.
+1694	Ponnista sitten etummaisella jalalla ja nouse ylös.
+1695	Seiso yhdellä jalalla askelman reunalla, kädet seinää vasten.
+1696	Laske sitten kantapää hitaasti.
+1697	Makaa selälläsi, toinen jalkapohja lattiassa ja toinen jalka suorana.
+1698	Ponnista kantapäällä ja nosta lantio.
+1699	Laske hitaasti ja hallitusti.
+1700	Seiso yhdellä jalalla polvi pehmeänä.
+1701	Kallistu eteen lantiosta ja vie toinen jalka taakse.
+1702	Pidä selkä suorana ja nouse sitten pystyyn.
+1703	Nojaa yläselkä sohvan reunaan, jalkapohjat lattiassa.
+1704	Ponnista kantapäillä ja nosta lantio.
+1705	Laske sitten hitaasti.
+1706	Purista pakaroita ylhäällä joka toistolla.
+1707	Vie lantio taakse ja alas, rinta ylhäällä.
+1708	Ponnista sitten jaloilla ja nouse suoraksi.
+1709	Mene vain niin alas kuin tuntuu hyvältä.
+1710	Makaa vatsallasi, kädet suorina edessä.
+1711	Nosta hieman käsiä, rintaa ja jalkoja.
+1712	Pidä kaksi sekuntia ja laske sitten hitaasti.
+1713	Pidä katse lattiassa.
+1714	Makaa lattialla kasvot ylhäällä.
+1715	Nosta kädet Y-asentoon, peukalot ylöspäin. Sitten T ja sitten W.
+1716	Liiku hitaasti, jokainen kirjain on yksi toisto.

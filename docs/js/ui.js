@@ -19,6 +19,8 @@ export const icon = {
   user: P('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'),
   check: P('<path d="M5 12l5 5L20 7"/>', 'stroke-width="3"'),
   pause: P('<path d="M9 5v14M15 5v14"/>', 'stroke-width="3"'),
+  sound: P('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'),
+  mute: P('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/>'),
   play: P('<path d="M7 4l13 8-13 8z" fill="currentColor"/>'),
   back: P('<path d="M15 18l-6-6 6-6"/>', 'stroke-width="2.5" class="dir"'),
   chev: P('<path d="M9 18l6-6-6-6"/>', 'stroke-width="2.5" class="dir"'),

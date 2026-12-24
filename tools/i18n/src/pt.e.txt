@@ -1,0 +1,88 @@
+1629	Som ligado
+1630	Som desligado
+1631	Desde o início
+1632	Treinador gerado por IA
+1633	Exercícios em casa com um treinador
+1634	Na maioria dos exercícios em casa sem equipamento, Priya ou Kenji mostra o exercício e explica. Toque em "Som desligado" para ligar a voz. Eles falam inglês; as legendas estão no seu idioma.
+1635	Empurre com o pé da frente para subir. Faça todas as repetições e depois troque de perna.
+1636	Pare quando o corpo estiver quase na horizontal e volte a ficar em pé. Faça todas as repetições e depois troque de perna.
+1637	Deite de bruços no chão, com o rosto levantado.
+1638	Leve um joelho em direção ao peito e depois troque de perna, em ritmo constante.
+1639	Vamos fazer juntos!
+1640	Comece na posição de flexão, com as mãos bem afastadas.
+1641	Desça em direção a uma mão e mantenha o outro braço esticado.
+1642	Depois empurre de volta para cima.
+1643	Troque de lado a cada repetição.
+1644	Continue até completar suas repetições.
+1645	Ainda não começou? Entre agora!
+1646	Mãos no chão, pés em cima de uma cadeira firme.
+1647	Desça o peito em direção ao chão.
+1648	Mãos juntas embaixo do peito, polegares e dedos se tocando.
+1649	Desça o peito, cotovelos perto do corpo.
+1650	Deite de costas e levante os braços, os ombros e as pernas.
+1651	Fique parado e continue respirando.
+1652	Difícil demais? Dobre os joelhos.
+1653	Segure até o tempo acabar.
+1654	Mãos na borda de uma mesa firme, pés para trás.
+1655	Desça o peito até a borda.
+1656	Depois empurre de volta para cima e solte o ar.
+1657	Joelhos no chão, mãos um pouco mais afastadas que os ombros.
+1658	Desça o peito quase até o chão.
+1659	Mantenha uma linha reta dos joelhos à cabeça.
+1660	Levante as duas pernas até apontarem para cima.
+1661	Depois desça devagar.
+1662	Mantenha a lombar no chão.
+1663	Leve um joelho em direção ao peito.
+1664	Depois troque de perna, em ritmo constante.
+1665	Mantenha o quadril baixo e as costas retas.
+1666	Continue até o tempo acabar.
+1667	Mãos e pés no chão, quadril bem alto.
+1668	Dobre os cotovelos e desça a cabeça em direção ao chão.
+1669	Mantenha o quadril alto o tempo todo.
+1670	Mãos na parede na altura do peito, braços esticados.
+1671	Dobre os cotovelos, levando o peito em direção à parede.
+1672	Depois empurre de volta e solte o ar.
+1673	Mantenha o corpo em linha reta.
+1674	Pare quando os joelhos estiverem dobrados a 90 graus.
+1675	Mantenha as costas encostadas na parede.
+1676	Fique parado e respire devagar.
+1677	Apoie um pé atrás de você em uma cadeira firme.
+1678	Empurre com o pé da frente para subir.
+1679	Faça todas as suas repetições e depois troque de perna.
+1680	Fique na borda de um degrau, calcanhares para fora, mãos na parede.
+1681	Depois desça os calcanhares devagar.
+1682	Mantenha os joelhos retos.
+1683	Sente para trás até tocar de leve o assento.
+1684	Depois empurre com o pé inteiro e levante.
+1685	Use as mãos só se precisar.
+1686	Agache, com o peito erguido.
+1687	Aterrisse suavemente, com os joelhos dobrados.
+1688	Depois vá direto para a próxima.
+1689	Fique em pé, com os braços ao lado do corpo.
+1690	Salte afastando os pés e leve os braços acima da cabeça.
+1691	Depois salte de volta, juntando os pés.
+1692	Mantenha um ritmo constante.
+1693	Fique em pé e dê um passo grande para trás.
+1694	Depois empurre com o pé da frente e levante.
+1695	Fique em um pé só na borda de um degrau, mãos na parede.
+1696	Depois desça o calcanhar devagar.
+1697	Deite de costas, um pé apoiado e a outra perna esticada.
+1698	Empurre com o calcanhar e levante o quadril.
+1699	Desça devagar, com controle.
+1700	Fique em uma perna só, com o joelho levemente dobrado.
+1701	Incline-se a partir do quadril e leve a outra perna para trás.
+1702	Mantenha as costas retas e volte a ficar em pé.
+1703	Apoie a parte de cima das costas na borda de um sofá, pés no chão.
+1704	Empurre com os calcanhares e levante o quadril.
+1705	Depois desça devagar.
+1706	Contraia os glúteos no alto de cada repetição.
+1707	Leve o quadril para trás e para baixo, peito erguido.
+1708	Depois empurre com os pés e fique em pé.
+1709	Desça só até onde for confortável.
+1710	Deite de bruços, braços esticados à frente.
+1711	Levante um pouco os braços, o peito e as pernas.
+1712	Segure por dois segundos e desça devagar.
+1713	Mantenha os olhos no chão.
+1714	Deite no chão, com o rosto levantado.
+1715	Levante os braços em Y, polegares para cima. Depois em T e depois em W.
+1716	Mova-se devagar, cada letra é uma repetição.

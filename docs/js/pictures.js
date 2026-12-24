@@ -5,6 +5,7 @@
 // Anything else falls back to a line icon in thumb() (ui.js).
 import { profile } from './store.js';
 import { hasClip } from './anim.js';
+import { hasCoachClip, coachClipFile } from './homeclips.js';
 
 // Equipment id → the exercise whose clip still shows it best.
 const EQ_STILL = {
@@ -37,6 +38,7 @@ export function equipPic(id) {
 // Picture for an exercise: its own clip still, else the picture of the first piece of equipment it uses.
 export function picFor(ex) {
   if (!ex) return null;
+  if (hasCoachClip(ex.id)) return { kind: 'still', url: `${coachClipFile(ex.id)}.jpg` };
   if (hasClip(ex.id)) return still(ex.id);
   const first = String(ex.eq || 'none').split('|')[0].split('+')[0];
   // A body-weight exercise without its own clip gets the line icon, not another exercise's picture.

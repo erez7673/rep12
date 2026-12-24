@@ -62,6 +62,7 @@ const STEPS = [
   { sec: 'Exercises', route: '#/exercises', sel: '.search', title: 'Search and filter', text: 'Search by name, or tap a muscle to see only its exercises. "Only what\'s available in my gym" hides exercises for equipment you don\'t have.' },
   { sec: 'Exercises', route: '#/exercises', sel: '.lib-place', title: 'Gym, home or no equipment', text: 'Choose where you train: Gym shows the gym exercises, Home the ones you can do with home equipment, and No equipment the ones that need nothing at all.' },
   { sec: 'Exercises', route: exRoute, sel: '.hero', title: 'An exercise', text: 'Tap any exercise to open it. Under "How to do it" there is a short video (for most exercises) and step-by-step instructions.' },
+  { sec: 'Exercises', route: '#/ex/air-squat', sel: '.coach-ex', title: 'Home exercises with a coach', text: 'For most home exercises without equipment, Priya or Kenji shows the exercise and explains it. Tap "Sound off" to turn on their voice. They speak English; the captions are in your language.' },
   { sec: 'Exercises', route: exRoute, sel: '[data-act="add-to-day"]', title: 'Add to workout', text: 'Put this exercise into one of your workout days, as an extra exercise or in place of another one.' },
   { sec: 'Exercises', route: exRoute, sel: '[data-act="like"]', title: 'Like or avoid', text: 'Mark exercises you like or want to avoid. The app uses this the next time it builds your plan.' },
 

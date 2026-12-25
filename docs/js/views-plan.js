@@ -1,7 +1,7 @@
 // My Plan, day preview, active workout and summary screens.
 import { state, profile, exById, photoFor, isAvailable, touchProfile, touchGym, save, lastLogFor } from './store.js';
 import { esc, icon, thumb, register, sheet, closeSheet, toast, fmtClock, fmtKg, fmtDate, fmtDur, setLabel, themeButton } from './ui.js';
-import { currentWeek, planProgress, dayFocus, planPhase, isCustom, buildSession, sessionItem, estimateMinutes, estimateCalories, swapOptions, generatePlan, sortDay, itemArea, editKey, AREAS, setDayAreas, exPerDay, dayCap, warmOptions, warmPref, sessionBudget, TEMPLATES, TPL_PHASES, generateTemplatePlan, templateDayText, tplRx, dayName, planTitle, PLACES, setDayAt, nextStep, prevStep } from './planner.js';
+import { currentWeek, planProgress, dayFocus, planPhase, isCustom, buildSession, sessionItem, estimateMinutes, estimateCalories, swapOptions, generatePlan, sortDay, itemArea, editKey, AREAS, setDayAreas, exPerDay, dayCap, warmOptions, warmPref, sessionBudget, TEMPLATES, TPL_PHASES, generateTemplatePlan, templateDayText, tplRx, dayName, planTitle, PLACES, setDayAt, nextStep, prevStep, planPlace, areasFor, areaPossible, dropImpossibleAreas, MAX_DAYS } from './planner.js';
 import { HOME_EQUIP } from './equipment.js';
 import { MUSCLES } from './exercises.js';
 import * as W from './workout.js';
@@ -115,20 +115,39 @@ register({
       <button class="btn" data-act="go" data-href="#/profile">${t('Plan settings')}</button>`);
   },
   'tpl-open': () => {
-    const cur = profile().plan?.template;
-    sheet(`${closeX()}<h2>${t('App-built plans')}</h2>
-      <p class="muted small">${t('Plans with a set weekly layout, filled with exercises that fit your equipment. The full-body plans start light, with 2–3 sets of 10–15 reps. The AB and Upper / Lower plans follow your goal. You can still swap, add or remove exercises and change sets, reps and weight on every day.')}</p>
-      ${tplCards(([, tp]) => !tp.group, cur)}
-      <h3 class="home-plans">${t('Home plans')}</h3>
-      <p class="muted small">${t('Workouts at home with your body weight, plus any home equipment you have (set it in the Gym tab). Exercises go from easy to hard in steps.')}</p>
-      ${tplCards(([, tp]) => tp.group === 'home', cur)}
-      <button class="btn ghost" data-act="sheet-close">${t('Cancel')}</button>`);
+    const p = profile();
+    const days = Math.max(2, Math.min(MAX_DAYS, p.stats.days || 3));
+    tplPick = { place: planPlace(p.plan) || 'gym', days, areas: Array.from({ length: MAX_DAYS }, (_, i) => areasFor(p, i)) };
+    openTplSheet();
+  },
+  'tpl-place': (el) => { tplPick.place = el.dataset.at; openTplSheet(true); },
+  'tpl-days': (el) => { tplPick.days = +el.value; openTplSheet(true); },
+  'tpl-area': (el) => {
+    const d = +el.dataset.d, k = el.value;
+    tplPick.areas[d] = el.checked ? [...tplPick.areas[d], k] : tplPick.areas[d].filter(a => a !== k);
+  },
+  'tpl-home-eq': (el) => {
+    state.gym.home ||= {};
+    state.gym.home[el.value] = el.checked;
+    state.gym.homeAsked = true;
+    touchGym(); scheduleSync(); rerender(); openTplSheet(true);
+  },
+  // Builds a plan from the place and the muscle areas picked per day; it steps up through the phases.
+  'tpl-build': () => {
+    const p = profile();
+    if (p.plan && Object.keys(p.plan.done).length && !confirm(t('A new plan restarts at week 1 (your history is kept). Continue?'))) return;
+    p.stats.days = tplPick.days;
+    p.stats.dayAreas = tplPick.areas.slice(0, tplPick.days).map(a => [...a]);
+    dropImpossibleAreas(p, tplPick.place);
+    p.plan = generatePlan(p, tplPick.place);
+    viewWeek = null;
+    touchProfile(p); scheduleSync(); closeSheet(); location.hash = '#/plan'; rerender(); toast(t('Plan ready!'));
   },
   'tpl-use': (el) => {
     const p = profile();
     if (p.plan && Object.keys(p.plan.done).length && !confirm(t('A new plan restarts at week 1 (your history is kept). Continue?'))) return;
-    // A split plan brings its own muscle areas per day, so the areas picked for the old plan are cleared.
-    if (TEMPLATES[el.dataset.k]?.areas) delete p.stats.dayAreas;
+    // These plans bring their own layout, so the muscle areas picked for the old plan are cleared.
+    delete p.stats.dayAreas;
     p.plan = generateTemplatePlan(p, el.dataset.k);
     viewWeek = null;
     touchProfile(p); scheduleSync(); closeSheet(); location.hash = '#/plan'; rerender(); toast(t('Plan ready!'));
@@ -141,6 +160,45 @@ register({
   },
   'use-profile': (el) => { state.activeProfile = el.dataset.id; viewWeek = null; save(); closeSheet(); rerender(); },
 });
+
+// The App-built plans sheet: where the user trains, a plan from muscle areas picked per day, and the plans with
+// a set weekly layout for that place. tplPick holds the choices while the sheet is open.
+let tplPick = null;
+function openTplSheet(redraw = false) {
+  const p = profile(); const { place, days, areas } = tplPick;
+  const old = redraw && document.querySelector('#sheet .sheet-card');
+  const top = old ? old.scrollTop : 0;
+  const focus = old && old.contains(document.activeElement) ? document.activeElement : null;
+  const back = focus && ['data-at', 'name', 'value'].map(a => focus.hasAttribute(a) ? `[${a}="${focus.getAttribute(a)}"]` : '').join('');
+  const possible = Object.fromEntries(Object.keys(AREAS).map(k => [k, areaPossible(p.stats, k, place)]));
+  const missing = Object.keys(AREAS).filter(k => !possible[k]).map(k => AREAS[k].name);
+  const chip = (attrs, on, label) => `<label class="chk"><input type="checkbox" ${attrs} ${on ? 'checked' : ''}><span>${esc(label)}</span></label>`;
+  sheet(`${closeX()}<h2>${t('App-built plans')}</h2>
+    <h3>${t('Where do you train?')}</h3>
+    <div class="tabs2 place-ctl" role="group" aria-label="${t('Where do you train?')}">${Object.entries(PLACES).map(([k, v]) =>
+      `<button data-act="tpl-place" data-at="${k}" class="${place === k ? 'on' : ''}" aria-pressed="${place === k}">${esc(v)}</button>`).join('')}</div>
+    ${place === 'home' ? `<div class="field"><span>${t('Home equipment')}</span><div class="chipwrap">${HOME_EQUIP.map(e =>
+      chip(`name="tplHome" value="${e.id}" data-change="tpl-home-eq"`, state.gym.home?.[e.id], e.name)).join('')}</div></div>` : ''}
+    <div class="card tpl-own">
+      <b>${t('Choose the muscles for each day')}</b>${p.plan && !p.plan.template && !p.plan.custom ? ` <span class="pill">${t('Current')}</span>` : ''}
+      <p class="muted small">${t('The app picks a mix of exercises for the muscles you choose, and the plan gets harder in steps over 12 weeks. Leave a day empty and the app chooses.')}</p>
+      <div class="field"><span>${t('Training days per week')}</span><div class="seg-ctl">${Array.from({ length: MAX_DAYS - 1 }, (_, i) => i + 2).map(n =>
+        `<label><input type="radio" name="tplDays" value="${n}" ${n === days ? 'checked' : ''} data-change="tpl-days"><span>${n}</span></label>`).join('')}</div></div>
+      ${missing.length ? `<p class="muted small">${t('No exercises here for: {areas}', { areas: esc(listJoin(missing)) })}</p>` : ''}
+      <div>${Array.from({ length: days }, (_, d) => `<div class="dayareas" role="group" aria-label="${esc(dayName(d))}"><b>${esc(dayName(d))}</b><div class="chipwrap">${Object.entries(AREAS).filter(([k]) => possible[k]).map(([k, a]) =>
+        chip(`name="tplArea${d}" value="${k}" data-d="${d}" data-change="tpl-area"`, areas[d].includes(k), a.name)).join('')}</div></div>`).join('')}</div>
+      <button class="btn primary" data-act="tpl-build">${t('Build my plan')}</button>
+    </div>
+    <h3 class="home-plans">${t('Or pick a ready weekly layout')}</h3>
+    ${place === 'gym' ? `<p class="muted small">${t('Plans with a set weekly layout, filled with exercises that fit your equipment. The full-body plans start light, with 2–3 sets of 10–15 reps. The AB and Upper / Lower plans follow your goal. You can still swap, add or remove exercises and change sets, reps and weight on every day.')}</p>` : ''}
+    ${tplCards(([, tp]) => (tp.at || 'gym') === place, p.plan?.template)}
+    <button class="btn ghost" data-act="sheet-close">${t('Cancel')}</button>`);
+  if (!old) return;
+  const card = document.querySelector('#sheet .sheet-card');
+  card.classList.add('still'); // no slide-in again
+  card.scrollTop = top;
+  if (back) card.querySelector(back)?.focus({ preventScroll: true });
+}
 
 // Cards for the app-built plans that pass the filter.
 const tplCards = (keep, cur) => Object.entries(TEMPLATES).filter(keep).map(([k, tp]) => `<div class="card">

@@ -89,3 +89,10 @@
 1717	Appoggia la sedia, il divano o la panca a un muro, così non può scivolare.
 1718	Mani a terra, piedi sulla sedia, sul divano o sulla panca.
 1719	Prima la sicurezza: la sedia deve stare contro un muro, così non scivola via.
+1720	Dove ti alleni?
+1721	Qui non ci sono esercizi per: {areas}
+1722	Scegli i muscoli per ogni giorno
+1723	L'app sceglie un mix di esercizi per i muscoli che indichi, e il piano diventa più impegnativo a tappe nel corso di 12 settimane. Lascia un giorno vuoto e sceglie l'app.
+1724	Oppure scegli una struttura settimanale già pronta
+1725	Scegli dove ti alleni (palestra, a casa o senza attrezzi), quanti esercizi ha ogni giorno, quali gruppi muscolari allena ogni giorno, quanto dura una sessione, il riscaldamento, un cardio finale, gli infortuni da proteggere e le zone di focus extra. Un piano personalizzato mantiene le stesse serie e ripetizioni per tutte le 12 settimane.
+1726	Scegli Palestra, A casa o Nessun attrezzo, poi i muscoli per ogni giorno di allenamento, e l'app crea un piano con un mix di esercizi adatti. Sotto trovi piani con una struttura settimanale già pronta, come total body, Parte alta / Parte bassa o un piano Da seduti.

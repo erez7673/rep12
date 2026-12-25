@@ -188,9 +188,7 @@ export function generateTemplatePlan(p, key) {
   const tpl = TEMPLATES[key], st = p.stats;
   const used = new Map();
   const days = tpl.days.map((dk, di) => {
-    // Muscle areas the user picked for this day in the profile replace the plan's own exercises or areas.
-    const own = (st.dayAreas?.[di] || []).filter(k => AREAS[k]);
-    const muscles = own.length ? own : [...(tpl.areas?.[di] || [])];
+    const muscles = [...(tpl.areas?.[di] || [])];
     let items = [];
     if (muscles.length) items = itemsForAreas(tpl.at ? { ...st, at: tpl.at } : st, muscles, rng(p.id + muscles.join() + di), used, [], tpl.perDay);
     else for (const alts of TPL_DAYS[dk]) {
@@ -330,8 +328,31 @@ export function exerciseSeconds(rx) {
   return rx.sets * (work + rx.rest) + 60;
 }
 
-export function generatePlan(p) {
-  const st = p.stats;
+// The place every day of a plan is done at ('gym', 'home' or 'bare'), or null when the days differ.
+export function planPlace(plan) {
+  const at = plan?.days?.map(d => d.at || 'gym') || [];
+  return at.length && at.every(a => a === at[0]) ? at[0] : null;
+}
+
+// Whether a muscle area has any exercise for this profile at the place (e.g. biceps has none without equipment).
+export const areaPossible = (stats, area, place) =>
+  AREAS[area].pats.some(pat => candidates({ ...stats, at: place === 'gym' ? undefined : place }, pat).length);
+
+// Takes the areas that can't be trained at the place out of the profile's choice, and returns them.
+export function dropImpossibleAreas(p, place) {
+  const gone = new Set();
+  p.stats.dayAreas = (p.stats.dayAreas || []).map(day => (day || []).filter(a => {
+    const ok = !AREAS[a] || areaPossible(p.stats, a, place);
+    if (!ok) gone.add(a);
+    return ok;
+  }));
+  return [...gone];
+}
+
+// place: where all the days are done. A rebuild keeps the place of the current plan.
+export function generatePlan(p, place = planPlace(p.plan)) {
+  const at = place && place !== 'gym' ? place : undefined;
+  const st = at ? { ...p.stats, at } : p.stats;
   const split = SPLITS[st.days] || SPLITS[3];
   const used = new Map();
   const budget = sessionBudget(st);
@@ -341,13 +362,20 @@ export function generatePlan(p) {
   const days = split.days.map((key, di) => {
     // Muscle areas the user picked for this day (profile first, older plans kept them on the day).
     const muscles = areasFor(p, di);
-    const items = muscles.length ? itemsForAreas(st, muscles, rand, used) : autoItems(st, key, focusPats, rand, used);
+    let items = muscles.length ? itemsForAreas(st, muscles, rand, used) : autoItems(st, key, focusPats, rand, used);
+    // At home some of the split's slots have no exercise: fill the day up with the areas it already trains.
+    if (at && !muscles.length && items.length < exPerDay(st)) {
+      items = itemsForAreas(st, [...new Set(items.map(it => areaOfEx(exById(it.exId))).filter(Boolean))], rand, used, items);
+    }
+    // Some areas have only one or two exercises at home (e.g. back without equipment): core moves make it at least three.
+    const least = Math.min(3, exPerDay(st));
+    if (at && items.length < least) items = itemsForAreas(st, ['core'], rand, used, items, least);
     let cardio = null;
     if (budget.cardio) {
       const c = pick(st, 'cardio', { exclude: [], used, rand });
-      if (c) cardio = { exId: c.id, min: budget.cardio };
+      if (c) cardio = { exId: c.id, min: at ? Math.min(5, budget.cardio) : budget.cardio };
     }
-    const day = { key, name: dayName(di), items, cardio, ...(muscles?.length ? { muscles } : {}) };
+    const day = { key, name: dayName(di), items, cardio, ...(muscles?.length ? { muscles } : {}), ...(at ? { at } : {}) };
     sortDay(day);
     return day;
   });

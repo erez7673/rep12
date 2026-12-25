@@ -3,12 +3,12 @@ import { state, profile, profileList, createProfile, touchProfile, save, replace
 import { esc, icon, register, toast, fmtDate, sheet, closeSheet, setTheme, applyA11y } from './ui.js';
 import { say, canSpeak } from './speak.js';
 import { coachAvailable, coachProfileRow, coachSettingsBlock, openMeet, coachProgress } from './coach.js';
-import { GOALS, LEVELS, FOCUS, generatePlan, AREAS, areasFor, dayName, exPerDay, setDayAreas, fitDay, MAX_DAYS, MAX_EX_PER_DAY } from './planner.js';
+import { GOALS, LEVELS, FOCUS, generatePlan, AREAS, areasFor, dayName, exPerDay, setDayAreas, fitDay, MAX_DAYS, MAX_EX_PER_DAY, PLACES, planPlace, setDayAt, dropImpossibleAreas } from './planner.js';
 import { startTour } from './tour.js';
 import { INJURIES } from './exercises.js';
 import { lineChart, barChart } from './charts.js';
 import { syncNow, syncEnabled, scheduleSync } from './sync.js';
-import { t, LANGS, langChoices, lang, isUS, toW, fromW, wUnit, fmtW, fmtH, toFtIn, locale } from './i18n.js';
+import { t, listJoin, LANGS, langChoices, lang, isUS, toW, fromW, wUnit, fmtW, fmtH, toFtIn, locale } from './i18n.js';
 import { rerender } from './app.js';
 
 const COLORS = ['#2f7cf6', '#e84d8a', '#12a37f', '#f08a24', '#8b5cf6'];
@@ -43,6 +43,7 @@ function profileForm(mode) {
         <div class="field"><span>${t('Main goal')}</span>${radio('goal', Object.fromEntries(Object.entries(GOALS).map(([k, v]) => [k, v.name])), s.goal)}</div>
         <div class="field"><span>${t('Training days per week')}</span>${radio('days', range(2, MAX_DAYS), days)}</div>`;
   const planFields = `
+        ${mode === 'custom' ? `<div class="field"><span>${t('Where do you train?')}</span>${radio('place', PLACES, planPlace(p.plan) || 'gym')}</div>` : ''}
         <div class="field"><span>${t('Exercises per workout day')} <small>${t('(4 sets each, plus warm-up and cooldown)')}</small></span>${radio('exPerDay', range(1, MAX_EX_PER_DAY), exPerDay(s))}</div>
         ${mode === 'custom' ? `<div class="field"><span>${t('Muscle areas per workout day')} <small>${t('(leave a day empty and the app chooses)')}</small></span>
           ${Array.from({ length: days }, (_, i) => `<div class="dayareas"><b>${esc(dayName(i))}</b>${checks('areas' + i, AREAS, areasFor(p, i))}</div>`).join('')}
@@ -107,12 +108,14 @@ function readForm() {
   }
   if (has('minutes')) Object.assign(stats, { minutes: +fd.get('minutes'), warmup: Math.max(0, Math.min(60, Math.round(+fd.get('warmup') || 0))), cardio: fd.get('cardio') === 'on', injuries: fd.getAll('injuries'), focus: fd.getAll('focus'), exPerDay: +fd.get('exPerDay') || 4 });
   if (has('areas0')) stats.dayAreas = Array.from({ length: profile().stats.days || 3 }, (_, i) => fd.getAll('areas' + i));
-  return { name: has('name') ? fd.get('name').trim() : null, color: fd.get('color'), stats };
+  return { place: has('place') ? fd.get('place') : null, name: has('name') ? fd.get('name').trim() : null, color: fd.get('color'), stats };
 }
 
 // After saving without a rebuild: apply changed muscle areas, then give every day the chosen number of exercises.
-function applyDayChanges(p) {
+function applyDayChanges(p, place) {
   if (!p.plan) return;
+  // Days at different places keep them, unless another place than the one shown (Gym) was picked.
+  if (place && place !== (planPlace(p.plan) || 'gym')) p.plan.days.forEach((_, d) => setDayAt(p, d, place));
   p.plan.days.forEach((day, d) => {
     const want = (p.stats.dayAreas?.[d] || []).filter(k => AREAS[k]);
     if (want.join() !== (day.muscles || []).join()) setDayAreas(p, d, want);
@@ -147,12 +150,16 @@ register({
     // The warm-up typed here also changes the warm-up chosen on the workout day (same setting).
     if (d.stats.warmup != null && p.warm) p.warm.min = d.stats.warmup;
     if (d.stats.weight && Math.abs(d.stats.weight - oldW) > 0.05) p.bodyweight.push({ date: today(), kg: d.stats.weight });
-    if (el.dataset.rebuild) p.plan = generatePlan(p);
-    else applyDayChanges(p);
+    let gone = [];
+    if (el.dataset.rebuild) {
+      if (d.place) { gone = dropImpossibleAreas(p, d.place); p.plan = generatePlan(p, d.place); }
+      else p.plan = generatePlan(p);
+    } else applyDayChanges(p, d.place);
     // Saved from "Build your custom plan": the plan keeps the same sets and reps every week.
     if (el.dataset.mode === 'custom' && p.plan && !p.plan.template) p.plan.custom = true;
     touchProfile(p); scheduleSync();
-    toast(t('Saved')); location.hash = el.dataset.rebuild ? '#/plan' : '#/profile';
+    toast(gone.length ? t('No exercises here for: {areas}', { areas: listJoin(gone.map(a => AREAS[a].name)) }) : t('Saved'));
+    location.hash = el.dataset.rebuild ? '#/plan' : '#/profile';
   },
 });
 

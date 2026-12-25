@@ -1715,4 +1715,11 @@ export const KEYS = {
   1717: "Push the chair, sofa or bench against a wall so it cannot slide.",
   1718: "Hands on the floor, feet up on the chair, sofa or bench.",
   1719: "Safety first: the chair must stand against a wall, so it cannot slide away.",
+  1720: "Where do you train?",
+  1721: "No exercises here for: {areas}",
+  1722: "Choose the muscles for each day",
+  1723: "The app picks a mix of exercises for the muscles you choose, and the plan gets harder in steps over 12 weeks. Leave a day empty and the app chooses.",
+  1724: "Or pick a ready weekly layout",
+  1725: "Choose where you train (gym, home or no equipment), how many exercises each workout day has, which muscle areas each day trains, how long a session is, the warm-up, a cardio finisher, any injuries to protect, and extra focus areas. A custom plan keeps the same sets and reps all 12 weeks.",
+  1726: "Choose Gym, Home or No equipment, then the muscles for each workout day, and the app builds a plan with a mix of exercises for them. Below that are plans with a ready weekly layout, such as full body, Upper / Lower or a Seated plan.",
 };

@@ -89,3 +89,10 @@
 1717	Encoste a cadeira, o sofá ou o banco em uma parede para não deslizar.
 1718	Mãos no chão, pés sobre a cadeira, o sofá ou o banco.
 1719	Segurança em primeiro lugar: a cadeira precisa estar encostada em uma parede para não escorregar.
+1720	Onde você treina?
+1721	Aqui não há exercícios para: {areas}
+1722	Escolha os músculos de cada dia
+1723	O app escolhe uma mistura de exercícios para os músculos que você marcar, e o plano fica mais difícil em etapas ao longo de 12 semanas. Deixe um dia vazio e o app escolhe.
+1724	Ou escolha uma estrutura semanal pronta
+1725	Escolha onde você treina (academia, em casa ou sem equipamento), quantos exercícios cada dia tem, quais grupos musculares cada dia treina, quanto dura a sessão, o aquecimento, um cardio final, as lesões a proteger e áreas de foco extra. Um plano personalizado mantém as mesmas séries e repetições nas 12 semanas.
+1726	Escolha Academia, Em casa ou Sem equipamento, depois os músculos de cada dia de treino, e o app monta um plano com uma mistura de exercícios para eles. Abaixo há planos com uma estrutura semanal pronta, como corpo inteiro, Superior / Inferior ou um plano Sentado.

@@ -89,3 +89,10 @@
 1717	Skjut stolen, soffan eller bänken mot en vägg så att den inte kan glida.
 1718	Händerna i golvet, fötterna på stolen, soffan eller bänken.
 1719	Säkerheten först: stolen måste stå mot en vägg så att den inte glider iväg.
+1720	Var tränar du?
+1721	Här finns inga övningar för: {areas}
+1722	Välj musklerna för varje dag
+1723	Appen väljer en blandning av övningar för musklerna du markerar, och programmet blir tuffare i steg under 12 veckor. Lämna en dag tom så väljer appen.
+1724	Eller välj ett färdigt veckoupplägg
+1725	Välj var du tränar (gym, hemma eller utan utrustning), hur många övningar varje dag har, vilka muskelgrupper varje dag tränar, hur långt ett pass är, uppvärmningen, avslutande kondition, skador att skydda och extra fokus. Ett eget program behåller samma set och repetitioner alla 12 veckor.
+1726	Välj Gym, Hemma eller Ingen utrustning och sedan musklerna för varje träningsdag, så skapar appen ett program med en blandning av övningar för dem. Nedanför finns program med färdigt veckoupplägg, till exempel helkropp, Överkropp / Underkropp eller ett sittande program.

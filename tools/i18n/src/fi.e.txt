@@ -89,3 +89,10 @@
 1717	Työnnä tuoli, sohva tai penkki seinää vasten, jotta se ei pääse liukumaan.
 1718	Kädet lattialla, jalat tuolin, sohvan tai penkin päällä.
 1719	Turvallisuus ensin: tuolin on oltava seinää vasten, jotta se ei liu'u pois.
+1720	Missä treenaat?
+1721	Täällä ei ole liikkeitä alueille: {areas}
+1722	Valitse lihakset jokaiselle päivälle
+1723	Sovellus valitsee monipuolisesti liikkeitä valitsemillesi lihaksille, ja ohjelma kovenee vaiheittain 12 viikon aikana. Jätä päivä tyhjäksi, niin sovellus valitsee.
+1724	Tai valitse valmis viikkorakenne
+1725	Valitse, missä treenaat (salilla, kotona vai ilman välineitä), montako liikettä kussakin päivässä on, mitä lihasryhmiä kukin päivä treenaa, kuinka pitkä treeni on, alkulämmittely, loppuaerobinen, suojattavat vammat ja lisäpainotukset. Oma ohjelma pitää samat sarjat ja toistot kaikki 12 viikkoa.
+1726	Valitse Sali, Koti tai Ei välineitä ja sitten lihakset jokaiselle treenipäivälle, niin sovellus tekee ohjelman, jossa on niille monipuolisesti liikkeitä. Alempana on ohjelmia, joissa on valmis viikkorakenne, kuten koko keho, Ylävartalo / Alavartalo tai istuen tehtävä ohjelma.

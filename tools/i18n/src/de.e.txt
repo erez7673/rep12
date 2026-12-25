@@ -89,3 +89,10 @@
 1717	Schieb den Stuhl, das Sofa oder die Bank an eine Wand, damit nichts wegrutschen kann.
 1718	Hände auf dem Boden, Füße auf dem Stuhl, dem Sofa oder der Bank.
 1719	Sicherheit zuerst: Der Stuhl muss an einer Wand stehen, damit er nicht wegrutscht.
+1720	Wo trainierst du?
+1721	Hier keine Übungen für: {areas}
+1722	Wähle die Muskeln für jeden Tag
+1723	Die App stellt eine Mischung aus Übungen für die gewählten Muskeln zusammen, und der Plan wird über 12 Wochen schrittweise schwerer. Lass einen Tag leer und die App wählt.
+1724	Oder wähle einen fertigen Wochenaufbau
+1725	Lege fest, wo du trainierst (Studio, zu Hause oder ohne Geräte), wie viele Übungen jeder Trainingstag hat, welche Muskelgruppen jeder Tag trainiert, wie lange ein Training dauert, das Aufwärmen, einen Cardio-Abschluss, zu schonende Verletzungen und Extra-Fokus. Ein eigener Plan behält alle 12 Wochen dieselben Sätze und Wiederholungen.
+1726	Wähle Studio, Zu Hause oder Ohne Geräte, dann die Muskeln für jeden Trainingstag, und die App erstellt einen Plan mit einer Mischung aus passenden Übungen. Darunter findest du Pläne mit fertigem Wochenaufbau, zum Beispiel Ganzkörper, Oberkörper / Unterkörper oder einen Sitzplan.

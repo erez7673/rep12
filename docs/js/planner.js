@@ -1,5 +1,5 @@
 // Builds a multi-week plan from a profile, and works out each session's sets, reps and weights.
-import { MUSCLES, WARMUP, COOLDOWN, PROGRESSIONS } from './exercises.js';
+import { MUSCLES, WARMUP, COOLDOWN, HOME_WARMUP, HOME_COOLDOWN, PROGRESSIONS } from './exercises.js';
 import { allExercises, isAvailable, exById, lastLogFor, uid } from './store.js';
 import { t, wStep, fmtW, listJoin } from './i18n.js';
 
@@ -730,9 +730,12 @@ export function buildSession(p, week, dayIdx) {
   const wp = warmPref(p, day.at);
   const warmEx = wp.min > 0 && exById(wp.exId);
   const warm = warmEx ? { exId: warmEx.id, name: warmEx.name, min: wp.min, done: false } : null;
-  const warmup = warm ? WARMUP.slice(1).map(m => ({ ...m })) : [];
+  // Home and No-equipment days have extra moves that take turns by week and day (so both phones agree).
+  const turn = (week + dayIdx) % 2;
+  const warmup = warm ? WARMUP.slice(1).map(m => ({ ...(day.at && m.id === 'march' ? HOME_WARMUP[turn] : m) })) : [];
   const muscles = new Set(items.map(i => exById(i.exId)?.m).filter(Boolean));
   const cool = [...muscles].map(m => COOLDOWN[m]).filter(Boolean).slice(0, 5);
+  if (day.at) cool.push({ ...HOME_COOLDOWN[turn] });
   cool.push(COOLDOWN.general);
   // A finisher on a machine that isn't there (a Home day) becomes jumping jacks, at most 5 minutes.
   let cEx = day.cardio?.min > 0 && exById(day.cardio.exId), cMin = day.cardio?.min;

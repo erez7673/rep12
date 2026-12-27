@@ -2,7 +2,7 @@
 // chosen language once at start-up. The data keeps its English text in `en` copies, so this can run again.
 // walkData() is also used by tools/i18n/extract.mjs to collect every text that needs a translation.
 import { t } from './i18n.js';
-import { EXERCISES, MUSCLES, INJURIES, WARMUP, COOLDOWN, MOTIONS, TEMPLATES as EX_TEMPLATES, PATTERN_NAMES } from './exercises.js';
+import { EXERCISES, MUSCLES, INJURIES, WARMUP, COOLDOWN, HOME_WARMUP, HOME_COOLDOWN, MOTIONS, TEMPLATES as EX_TEMPLATES, PATTERN_NAMES } from './exercises.js';
 import { GOALS, LEVELS, FOCUS, AREAS, TEMPLATES, TPL_PHASES, PLACES } from './planner.js';
 import { EQUIPMENT, EQUIP_CATS, HOME_EQUIP } from './equipment.js';
 import { CLIPS } from './homeclips.js';
@@ -17,8 +17,9 @@ export function walkData(fn) {
   field(GOALS, 'name'); field(FOCUS, 'name'); field(AREAS, 'name');
   for (const tp of Object.values(TEMPLATES)) { fn(tp, 'name'); fn(tp, 'short'); fn(tp, 'blurb'); }
   TPL_PHASES.forEach(row => { fn(row, 0); fn(row, 1); });
-  field(WARMUP, 'name'); field(COOLDOWN, 'name');
-  for (const m of [...WARMUP, ...Object.values(COOLDOWN)]) if (m.how) values(m.how);
+  const moves = [...WARMUP, ...Object.values(COOLDOWN), ...HOME_WARMUP, ...HOME_COOLDOWN];
+  field(moves, 'name');
+  for (const m of moves) if (m.how) values(m.how);
   for (const tp of Object.values(EX_TEMPLATES)) values(tp.steps);
   for (const e of EQUIPMENT) { fn(e, 'name'); fn(e, 'cat'); }
   for (const e of HOME_EQUIP) fn(e, 'name');

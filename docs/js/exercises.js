@@ -557,6 +557,17 @@ export const COOLDOWN = {
   general: { id: 'breathing', name: 'Slow deep breathing, lying down', sec: 60, how: ['Lie on your back with your knees bent and your hands on your chest and belly.', 'Breathe in slowly through your nose for about four seconds.', 'Breathe out slowly for about four seconds and let your body relax.'] },
 };
 
+// Extra moves for Home and No-equipment days only (buildSession): the first of each list one time, the second the next.
+// The warm-up one takes the place of the march, which the timed home warm-up already has; the stretch comes before the breathing.
+export const HOME_WARMUP = [
+  { id: 'side-steps', name: 'Side steps, left and right', sec: 30, how: ['Stand tall with your knees slightly bent.', 'Take an easy step to one side, then bring your other foot in to meet it.', 'Step back the other way and keep going at a steady pace.'] },
+  { id: 'warm-hinge', name: 'Hip hinge: bow forward, then stand tall', sec: 30, how: ['Stand with your feet hip-width apart, hands on your hips and knees soft.', 'Push your hips back and lean forward with a flat back, only as far as feels good.', 'Stand up tall again and repeat slowly.'] },
+];
+export const HOME_COOLDOWN = [
+  { id: 'side-stretch', name: 'Standing side stretch (each side)', sec: 30, how: ['Stand tall with your feet hip-width apart and one hand on your hip.', 'Reach your other arm up and over your head and lean gently towards the hand on your hip.', 'Breathe calmly and hold, then switch sides.'] },
+  { id: 'knees-to-chest', name: 'Knees to chest, lying down', sec: 30, how: ['Lie on your back with your knees bent.', 'Hold behind your thighs and gently pull both knees towards your chest.', 'Keep your head and shoulders on the floor, breathe slowly and hold.'] },
+];
+
 // Picker motions → plain-language choices.
 export const MOTIONS = {
   'push-forward': 'Push away from my chest',

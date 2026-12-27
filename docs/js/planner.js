@@ -195,6 +195,8 @@ export function generateTemplatePlan(p, key) {
       const ex = resolveSlot(st, alts, items.map(i => i.exId), tpl.seated);
       if (ex) items.push({ exId: ex.id, pat: ex.pat });
     }
+    // Injuries can leave a home day almost empty: core moves make it at least three, like in generatePlan.
+    if (tpl.at && items.length < 3) items = itemsForAreas({ ...st, at: tpl.at }, ['core'], rng(p.id + di + 'core'), used, items, 3);
     let cardio = null;
     if (st.cardio && tpl.at) cardio = { exId: 'jumping-jacks', min: 5 };
     else if (st.cardio) {
@@ -474,15 +476,21 @@ export function setDayAt(p, dayIdx, place) {
   return true;
 }
 
-// The easier and harder steps of an exercise (PROGRESSIONS), only those that can be done at the place.
+// The easier and harder steps of an exercise (PROGRESSIONS), only those that can be done at the place and are safe for
+// the profile (injuries, avoided exercises), like swapOptions. None when the step is already in the day (inDay: its ids).
 const chainOf = (exId) => PROGRESSIONS.find(c => c.includes(exId));
-export function nextStep(exId, at) {
+const stepOf = (ids, at, st = {}, inDay = []) => {
+  const inj = st.injuries || [], no = st.dislikes || [];
+  const e = ids.map(exById).find(e => e && !e.retired && isAvailable(e, at) && (at || !e.home) && !no.includes(e.id) && !e.avoid.some(a => inj.includes(a)));
+  return e && !inDay.includes(e.id) ? e : null;
+};
+export function nextStep(exId, at, st, inDay) {
   const c = chainOf(exId);
-  return c ? c.slice(c.indexOf(exId) + 1).map(exById).find(e => e && isAvailable(e, at)) || null : null;
+  return c ? stepOf(c.slice(c.indexOf(exId) + 1), at, st, inDay) : null;
 }
-export function prevStep(exId, at) {
+export function prevStep(exId, at, st, inDay) {
   const c = chainOf(exId);
-  return c ? c.slice(0, c.indexOf(exId)).reverse().map(exById).find(e => e && isAvailable(e, at)) || null : null;
+  return c ? stepOf(c.slice(0, c.indexOf(exId)).reverse(), at, st, inDay) : null;
 }
 
 const usedElsewhere = (p, dayIdx) => {
@@ -557,6 +565,9 @@ export function fitDay(p, dayIdx) {
   const areas = day.muscles || [];
   day.items = areas.length ? itemsForAreas(dayStats(p, day), areas, rand, used, day.items, n)
     : autoItems(dayStats(p, day), day.key, (p.stats.focus || []).flatMap(f => FOCUS[f]?.pats || []), rand, used, day.items, n);
+  // A Home or No-equipment day gets at least three exercises, like in generatePlan (seeded: both phones agree).
+  const least = Math.min(3, n);
+  if (day.at && day.items.length < least) day.items = itemsForAreas(dayStats(p, day), ['core'], rng(p.id + dayIdx + 'core'), used, day.items, least);
   sortDay(day);
 }
 
@@ -646,7 +657,7 @@ export function estimateWeight(stats, ex) {
 // Suggests the weight and reps for the next session based on the last time this exercise was logged.
 // at: where the day is done. next: the harder step of a body-weight exercise, once every set reached the top of the
 // rep range last time.
-export function suggest(p, ex, rx, week, at) {
+export function suggest(p, ex, rx, week, at, inDay) {
   const last = lastLogFor(p, ex.id);
   let kg, reps = rx.reps[0], estimated = false, note = '', next = null;
   if (!last && p.startKg?.[ex.id] != null) {
@@ -670,7 +681,7 @@ export function suggest(p, ex, rx, week, at) {
       reps = Math.min(rx.reps[1], Math.max(rx.reps[0], minReps + 1));
       if (!ex.load) reps = Math.min(rx.reps[1] + 5, Math.max(rx.reps[0], minReps + 1));
     }
-    const step = allTop && !ex.load ? nextStep(ex.id, at) : null;
+    const step = allTop && !ex.load ? nextStep(ex.id, at, p.stats, inDay) : null;
     if (step) { next = step.id; note = t('All reps done – ready for the next step: {name}', { name: step.name }); }
   }
   if (planPhase(p.plan, week).key === 'deload' && kg) { kg = ex.assist ? kg * 1.15 : round(kg * 0.85, ex.inc); note = t('Deload week – lighter on purpose.'); }
@@ -687,7 +698,7 @@ export function sessionItem(p, exId, week, dayIdx) {
   const ex = exById(exId);
   if (!ex) return null;
   const rx = prescribe(p.stats, ex, week, p.plan.restScale || 1, tplRx(p.plan), isCustom(p.plan));
-  const sg = suggest(p, ex, rx, week, day.at);
+  const sg = suggest(p, ex, rx, week, day.at, day.items.map(i => i.exId));
   const edit = p.plan.edits?.[editKey(week, dayIdx, ex.id)];
   const sets = Array.from({ length: rx.sets }, (_, k) => {
     const e = edit?.[k];

@@ -80,8 +80,8 @@ function openExMenu(d, i, all) {
     const ex = exById(it.exId);
     const opts = swapOptions(p.stats, p.plan, d, i, all);
     const area = AREAS[itemArea(p.plan.days[d], it)]?.name || '';
-    const at = p.plan.days[d].at;
-    const steps = [[prevStep(ex.id, at), t('Easier step')], [nextStep(ex.id, at), t('Harder step')]].filter(([e]) => e);
+    const at = p.plan.days[d].at, inDay = p.plan.days[d].items.map(x => x.exId);
+    const steps = [[prevStep(ex.id, at, p.stats, inDay), t('Easier step')], [nextStep(ex.id, at, p.stats, inDay), t('Harder step')]].filter(([e]) => e);
     sheet(`${closeX()}<h2>${esc(ex.name)}</h2>
       <button class="row" data-act="go" data-href="#/ex/${encodeURIComponent(ex.id)}">${icon.info}<b>${t('How to do it')}</b></button>
       ${steps.map(([e, label]) => `<button class="row" data-act="swap" data-d="${d}" data-i="${i}" data-ex="${e.id}">${thumb(e, photoFor(e.id), 'sm')}<span><b>${esc(e.name)}</b><small>${esc(label)}</small></span></button>`).join('')}
@@ -327,11 +327,15 @@ function openSetEditor(w, d, i) {
 // Bottom sheet to pick the muscle areas of a workout day; saving picks new exercises for those areas.
 let areaSel = null;
 function openAreas(d) {
-  const day = profile().plan.days[d];
-  areaSel ||= [...(day.muscles || [])];
+  const p = profile(), day = p.plan.days[d];
+  // Areas with no exercise where this day is done (e.g. biceps without equipment) are not offered.
+  const possible = Object.keys(AREAS).filter(k => areaPossible(p.stats, k, day.at || 'gym'));
+  const missing = Object.keys(AREAS).filter(k => !possible.includes(k)).map(k => AREAS[k].name);
+  areaSel ||= (day.muscles || []).filter(k => possible.includes(k));
   sheet(`<h2>${t('{day}: muscle areas', { day: esc(dayName(d)) })}</h2>
-    <p class="muted small">${t('Pick one or more. The app chooses {n} exercise(s) for them (set the number under Profile → Build your custom plan) from the equipment in your gym. You can still swap or remove single exercises afterwards.', { n: dayCap(profile()) })}</p>
-    <div class="choices grid">${Object.entries(AREAS).map(([k, a]) => `<button class="choice ${areaSel.includes(k) ? 'on' : ''}" data-act="areas-toggle" data-d="${d}" data-k="${k}">${esc(a.name)}</button>`).join('')}</div>
+    <p class="muted small">${t('Pick one or more. The app chooses {n} exercise(s) for them (set the number under Profile → Build your custom plan) from the equipment in your gym. You can still swap or remove single exercises afterwards.', { n: dayCap(p) })}</p>
+    ${missing.length ? `<p class="muted small">${t('No exercises here for: {areas}', { areas: esc(listJoin(missing)) })}</p>` : ''}
+    <div class="choices grid">${Object.entries(AREAS).filter(([k]) => possible.includes(k)).map(([k, a]) => `<button class="choice ${areaSel.includes(k) ? 'on' : ''}" data-act="areas-toggle" data-d="${d}" data-k="${k}">${esc(a.name)}</button>`).join('')}</div>
     <button class="btn primary" data-act="areas-save" data-d="${d}" ${areaSel.length ? '' : 'disabled'}>${t('Pick exercises for these areas')}</button>
     ${day.muscles?.length ? `<button class="btn ghost" data-act="areas-clear" data-d="${d}">${t('Let the app choose the areas')}</button>` : ''}`);
 }

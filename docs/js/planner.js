@@ -734,9 +734,9 @@ export function buildSession(p, week, dayIdx) {
   const turn = (week + dayIdx) % 2;
   const warmup = warm ? WARMUP.slice(1).map(m => ({ ...(day.at && m.id === 'march' ? HOME_WARMUP[turn] : m) })) : [];
   const muscles = new Set(items.map(i => exById(i.exId)?.m).filter(Boolean));
-  const cool = [...muscles].map(m => COOLDOWN[m]).filter(Boolean).slice(0, 5);
+  const cool = [...muscles].map(m => COOLDOWN[m]).filter(Boolean).slice(0, 5).map(m => ({ ...m })); // copies: a workout ticks them off
   if (day.at) cool.push({ ...HOME_COOLDOWN[turn] });
-  cool.push(COOLDOWN.general);
+  cool.push({ ...COOLDOWN.general });
   // A finisher on a machine that isn't there (a Home day) becomes jumping jacks, at most 5 minutes.
   let cEx = day.cardio?.min > 0 && exById(day.cardio.exId), cMin = day.cardio?.min;
   if (cEx && day.at && !isAvailable(cEx, day.at)) { cEx = exById('jumping-jacks'); cMin = Math.min(cMin, 5); }

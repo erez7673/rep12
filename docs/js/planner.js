@@ -587,8 +587,17 @@ export function upgradePlan(p) {
   return true;
 }
 
+// The muscle areas to show for a day: the chosen ones. On a Home or No-equipment day where a chosen area has no exercise
+// (e.g. biceps without equipment), the areas its exercises really train. day.muscles stays, so Gym shows the choice again.
+export function shownAreas(day) {
+  const chosen = day.muscles || [];
+  if (!day.at || !chosen.length || !day.items.length) return chosen;
+  const real = [...new Set(day.items.map(it => itemArea(day, it)))];
+  return chosen.every(a => real.includes(a)) ? chosen : real;
+}
+
 export function dayFocus(day) {
-  const names = (day.muscles || []).map(a => AREAS[a]?.name).filter(Boolean);
+  const names = shownAreas(day).map(a => AREAS[a]?.name).filter(Boolean);
   if (!names.length) for (const it of day.items) {
     const ex = exById(it.exId);
     if (!ex) continue;

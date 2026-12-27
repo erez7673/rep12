@@ -1,7 +1,7 @@
 // My Plan, day preview, active workout and summary screens.
 import { state, profile, exById, photoFor, isAvailable, touchProfile, touchGym, save, lastLogFor } from './store.js';
 import { esc, icon, thumb, register, sheet, closeSheet, toast, fmtClock, fmtKg, fmtDate, fmtDur, setLabel, themeButton } from './ui.js';
-import { currentWeek, planProgress, dayFocus, planPhase, isCustom, buildSession, sessionItem, estimateMinutes, estimateCalories, swapOptions, generatePlan, sortDay, itemArea, editKey, AREAS, setDayAreas, exPerDay, dayCap, warmOptions, warmPref, sessionBudget, TEMPLATES, TPL_PHASES, generateTemplatePlan, templateDayText, tplRx, dayName, planTitle, PLACES, setDayAt, nextStep, prevStep, planPlace, areasFor, areaPossible, dropImpossibleAreas, MAX_DAYS } from './planner.js';
+import { currentWeek, planProgress, dayFocus, shownAreas, planPhase, isCustom, buildSession, sessionItem, estimateMinutes, estimateCalories, swapOptions, generatePlan, sortDay, itemArea, editKey, AREAS, setDayAreas, exPerDay, dayCap, warmOptions, warmPref, sessionBudget, TEMPLATES, TPL_PHASES, generateTemplatePlan, templateDayText, tplRx, dayName, planTitle, PLACES, setDayAt, nextStep, prevStep, planPlace, areasFor, areaPossible, dropImpossibleAreas, MAX_DAYS } from './planner.js';
 import { HOME_EQUIP } from './equipment.js';
 import { MUSCLES } from './exercises.js';
 import * as W from './workout.js';
@@ -275,7 +275,7 @@ export function dayView(w, d) {
   return {
     cls: 'with-cta',
     html: `<header class="bar"><button class="iconbtn" data-act="back" aria-label="${t('Back')}">${icon.back}</button><h2>${esc(dayName(d))}</h2><span></span></header>
-      <button class="chips editable lead-chips" data-act="areas-open" data-d="${d}" aria-label="${t('Choose muscle areas')}">${(day.muscles?.length ? day.muscles.map(a => AREAS[a]?.name) : [dayFocus(day)]).filter(Boolean).map(n => `<span class="chip on">${esc(n)}</span>`).join('')}<span class="chip edit">${icon.edit} ${t('Muscle areas')}</span></button>
+      <button class="chips editable lead-chips" data-act="areas-open" data-d="${d}" aria-label="${t('Choose muscle areas')}">${(day.muscles?.length ? shownAreas(day).map(a => AREAS[a]?.name) : [dayFocus(day)]).filter(Boolean).map(n => `<span class="chip on">${esc(n)}</span>`).join('')}<span class="chip edit">${icon.edit} ${t('Muscle areas')}</span></button>
       <div class="tabs2 place-ctl" role="group" aria-label="${t('Where you train this day')}">${Object.entries(PLACES).map(([k, v]) =>
         `<button data-act="day-at" data-d="${d}" data-at="${k}" class="${(day.at || 'gym') === k ? 'on' : ''}" aria-pressed="${(day.at || 'gym') === k}">${esc(v)}</button>`).join('')}</div>
       ${day.at === 'home' ? `<button class="row mobility-btn home-eq-row" data-act="home-eq-open">${icon.gym}<span><b>${t('Home equipment')}</b><small>${esc(homeEqList())}</small></span><span class="chev arw">›</span></button>` : ''}

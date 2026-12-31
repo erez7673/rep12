@@ -1736,4 +1736,8 @@ export default {
   1738: "Sträck den andra armen upp över huvudet och luta dig försiktigt mot handen på höften.",
   1739: "Håll bakom låren och dra försiktigt båda knäna mot bröstet.",
   1740: "Håll huvudet och axlarna kvar på golvet, andas långsamt och håll.",
+  1741: "Bålrotation (knästående vridning)",
+  1742: "Ställ startvinkeln åt ena sidan och stå på knä på den vridbara dynan, vänd mot handtagen.",
+  1743: "Håll benen mellan sidodynorna och håll i handtagen.",
+  1744: "Håll bröstet stilla och vrid höfterna och benen långsamt åt andra sidan.",
 };

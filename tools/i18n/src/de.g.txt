@@ -1,0 +1,4 @@
+1741	Rumpfrotation (kniend drehen)
+1742	Startwinkel zu einer Seite einstellen und mit dem Gesicht zu den Griffen auf das drehbare Polster knien.
+1743	Beine zwischen den Seitenpolstern lassen und die Griffe halten.
+1744	Brust ruhig halten und Hüfte und Beine langsam zur anderen Seite drehen.

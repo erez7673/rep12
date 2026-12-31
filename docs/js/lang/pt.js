@@ -1736,4 +1736,8 @@ export default {
   1738: "Estenda o outro braço para cima, por cima da cabeça, e incline-se suavemente para o lado da mão que está no quadril.",
   1739: "Segure atrás das coxas e puxe suavemente os dois joelhos em direção ao peito.",
   1740: "Mantenha a cabeça e os ombros no chão, respire devagar e segure.",
+  1741: "Rotação de tronco (giro ajoelhado)",
+  1742: "Ajuste o ângulo inicial para um lado e ajoelhe-se na almofada giratória, de frente para os pegadores.",
+  1743: "Mantenha as pernas entre os apoios laterais e segure os pegadores.",
+  1744: "Mantenha o peito parado e gire devagar o quadril e as pernas para o outro lado.",
 };

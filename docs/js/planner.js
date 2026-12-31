@@ -101,11 +101,11 @@ const TPL_DAYS = {
   // Seated days: every exercise is done sitting on a machine seat or bench (or lying on a bench), with no standing
   // and no floor work, for wheelchair users and people with balance or leg limitations. Legs only on machines, day B.
   seatA: [['machine-chest-press', 'plate-chest-press', 'db-bench'], ['machine-row', 'seated-cable-row', 'plate-row'],
-    ['machine-shoulder-press', 'db-shoulder-press'], ['preacher-curl', 'incline-db-curl'], ['triceps-machine', 'db-overhead-ext'], ['rotary-torso']],
+    ['machine-shoulder-press', 'db-shoulder-press'], ['preacher-curl', 'incline-db-curl'], ['triceps-machine', 'db-overhead-ext']],
   seatB: [['lat-pulldown', 'close-pulldown'], ['pec-deck', 'machine-chest-press', 'db-fly'], ['reverse-pec-deck', 'incline-db-row'],
-    ['leg-extension', 'leg-press'], ['leg-curl', 'hip-thrust-machine'], ['rotary-torso']],
+    ['leg-extension', 'leg-press'], ['leg-curl', 'hip-thrust-machine']],
   seatC: [['plate-incline-press', 'db-incline', 'smith-incline'], ['seated-cable-row', 'crossover-row', 'machine-row'],
-    ['arnold-press', 'machine-shoulder-press', 'db-shoulder-press'], ['incline-db-curl', 'preacher-curl'], ['db-overhead-ext', 'triceps-machine', 'skull-crusher'], ['rotary-torso']],
+    ['arnold-press', 'machine-shoulder-press', 'db-shoulder-press'], ['incline-db-curl', 'preacher-curl'], ['db-overhead-ext', 'triceps-machine', 'skull-crusher']],
 };
 // Exercises done sitting on a seat or bench, or lying on a bench (never on the floor or standing), for seated plans.
 const FLOOR = ['pushup', 'glute-bridge', 'plank', 'side-plank', 'dead-bug', 'decline-situp', 'bench-dip', 'hip-thrust', 'smith-hip-thrust', 'rower'];
@@ -133,7 +133,7 @@ export const TEMPLATES = {
   upperlower: { name: 'Upper / Lower · 4 days a week', short: '4 days a week', days: ['upper', 'lower', 'upper', 'lower'], perDay: 6, goalRx: true,
     areas: [UP_AREAS, LOW_AREAS, UP_AREAS, LOW_AREAS],
     blurb: 'Upper body and lower body days in turn: chest, back, shoulders and arms, then legs, glutes, calves and core. Every area is trained twice a week. Sets and reps follow your goal.' },
-  seated: { name: 'Seated · 3 days a week', short: '3 days a week', days: ['seatA', 'seatB', 'seatC'], perDay: 6, seated: true,
+  seated: { name: 'Seated · 3 days a week', short: '3 days a week', days: ['seatA', 'seatB', 'seatC'], perDay: 5, seated: true,
     blurb: 'Every exercise is done sitting on a machine or bench, with no standing and no floor work – for wheelchair users and anyone with balance or leg limitations. Day 2 has two leg machines; remove them if they don\'t suit you. Starts light, with 2–3 sets of 10–15 reps.' },
   homeFull: { name: 'Home full body · 3 days a week', short: '3 days a week', days: ['homeA', 'homeB', 'homeC'], perDay: 6, at: 'home', group: 'home',
     areas: [HOME_A, HOME_B, HOME_C],
@@ -216,7 +216,7 @@ export function generateTemplatePlan(p, key) {
   }
   return {
     id: uid('plan'), version: (p.plan?.version || 0) + 1, createdAt: Date.now(), fmt: PLAN_FMT,
-    name: tpl.name, weeks: PLAN_WEEKS, goal: tpl.goalRx ? st.goal : 'general', days, done: {}, restScale, edits: {}, template: key,
+    name: tpl.name, weeks: PLAN_WEEKS, goal: tpl.goalRx ? st.goal : 'general', days, done: {}, restScale, edits: {}, template: key, ...(tpl.seated ? { noKneel: true } : {}),
   };
 }
 
@@ -552,6 +552,17 @@ export function dropRetired(p) {
     if (changed) sortDay(day);
   });
   return changed;
+}
+
+// The Rotary Torso machine is done kneeling (2026-12-31), so it is taken out of Seated plans made before that, once per plan.
+// Other exercises the user added stay: the plan's limit grows with them (Seated plans now have five a day).
+export function dropKneeling(p) {
+  const plan = p.plan;
+  if (!TEMPLATES[plan?.template]?.seated || plan.noKneel) return false;
+  for (const day of plan.days) day.items = day.items.filter(it => it.exId !== 'rotary-torso');
+  plan.cap = Math.max(plan.cap || 0, ...plan.days.map(d => d.items.length));
+  plan.noKneel = true;
+  return true;
 }
 
 // Makes a day have exactly the profile's number of exercises: extra ones are dropped, missing ones are added.

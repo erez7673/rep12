@@ -1,0 +1,14 @@
+1727	Passi laterali a destra e a sinistra
+1728	Piegamento dalle anche: inclinati e torna dritto
+1729	Allungamento laterale in piedi (ogni lato)
+1730	Ginocchia al petto da sdraiati
+1731	Stai dritto con le ginocchia leggermente piegate.
+1732	Fai un passo leggero di lato, poi avvicina l'altro piede.
+1733	Torna con un passo dall'altra parte e continua a ritmo costante.
+1734	Stai in piedi con i piedi alla larghezza delle anche, le mani sui fianchi e le ginocchia morbide.
+1735	Porta le anche indietro e inclinati in avanti con la schiena dritta, solo finché è piacevole.
+1736	Torna dritto e ripeti lentamente.
+1737	Stai dritto con i piedi alla larghezza delle anche e una mano sul fianco.
+1738	Allunga l'altro braccio in alto sopra la testa e inclinati delicatamente verso la mano sul fianco.
+1739	Tieni le cosce da dietro e tira delicatamente entrambe le ginocchia verso il petto.
+1740	Tieni testa e spalle a terra, respira lentamente e mantieni.

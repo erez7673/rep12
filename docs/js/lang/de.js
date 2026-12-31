@@ -1736,4 +1736,8 @@ export default {
   1738: "Streck den anderen Arm nach oben über den Kopf und neige dich sanft zu der Hand an der Hüfte.",
   1739: "Fass hinter deine Oberschenkel und zieh beide Knie sanft zur Brust.",
   1740: "Lass Kopf und Schultern auf dem Boden, atme langsam und halte.",
+  1741: "Rumpfrotation (kniend drehen)",
+  1742: "Startwinkel zu einer Seite einstellen und mit dem Gesicht zu den Griffen auf das drehbare Polster knien.",
+  1743: "Beine zwischen den Seitenpolstern lassen und die Griffe halten.",
+  1744: "Brust ruhig halten und Hüfte und Beine langsam zur anderen Seite drehen.",
 };

@@ -37,7 +37,7 @@ export const EQUIPMENT = [
   Q('abductor', 'Hip abduction (outer thigh)', 'Weight-stack machines', true),
   Q('adductor', 'Hip adduction (inner thigh)', 'Weight-stack machines', true),
   Q('triceps-machine', 'Triceps extension machine', 'Weight-stack machines', false, false),
-  Q('rotary-torso', 'Rotary torso (seated twist)', 'Weight-stack machines', true),
+  Q('rotary-torso', 'Rotary torso (kneeling twist)', 'Weight-stack machines', true),
   Q('calf-machine', 'Seated calf raise', 'Weight-stack machines', false, false),
 
   Q('plate-chest-press', 'Plate-loaded chest press', 'Plate-loaded machines', true),

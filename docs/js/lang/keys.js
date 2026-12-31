@@ -1736,4 +1736,8 @@ export const KEYS = {
   1738: "Reach your other arm up and over your head and lean gently towards the hand on your hip.",
   1739: "Hold behind your thighs and gently pull both knees towards your chest.",
   1740: "Keep your head and shoulders on the floor, breathe slowly and hold.",
+  1741: "Rotary torso (kneeling twist)",
+  1742: "Set the start angle to one side and kneel on the turning cushion, facing the handles.",
+  1743: "Keep your legs between the side pads and hold the handles.",
+  1744: "Keep your chest still and turn your hips and legs slowly to the other side.",
 };

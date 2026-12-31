@@ -1,6 +1,6 @@
 // Offline support: network first (so updates show up straight away), cached copy when offline.
 const CACHE = 'rep12-v14';
-const PICS = 'rep12-pics-v2';
+const PICS = 'rep12-pics-v3';
 const FILES = [
   './', './index.html', './manifest.webmanifest', './css/app.css',
   './js/app.js', './js/store.js', './js/ui.js', './js/exercises.js', './js/equipment.js', './js/pictures.js', './js/homeclips.js', './js/clipplayer.js',

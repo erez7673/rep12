@@ -1736,4 +1736,8 @@ export default {
   1738: "Kurota toinen käsi ylös pään yli ja taivuta kevyesti lantiolla olevan käden suuntaan.",
   1739: "Ota kiinni reisien takaa ja vedä molempia polvia kevyesti rintaa kohti.",
   1740: "Pidä pää ja hartiat lattiassa, hengitä hitaasti ja pidä.",
+  1741: "Vartalon kierto (polvillaan)",
+  1742: "Aseta aloituskulma toiselle puolelle ja asetu polvillesi kääntyvälle pehmusteelle kasvot kahvoja kohti.",
+  1743: "Pidä jalat sivupehmusteiden välissä ja pidä kiinni kahvoista.",
+  1744: "Pidä rintakehä paikallaan ja kierrä lantiota ja jalkoja hitaasti toiselle puolelle.",
 };

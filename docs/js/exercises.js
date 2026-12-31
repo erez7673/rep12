@@ -350,8 +350,8 @@ export const EXERCISES = [
     pos: 'seated', grip: 'handles', mot: 'core-flex', load: 0.3, inc: 5,
     steps: ['Adjust the seat, hold the handles or place arms on the pads.', 'Curl your torso forward and down.', 'Squeeze your abs.', 'Return slowly.'] }),
   E('rotary-torso', 'Rotary Torso Machine', 'rotary-torso', 'core', 'core', {
-    pos: 'seated', grip: 'handles', mot: 'core-rotate', iso: true, avoid: ['lowerback'], load: 0.25, inc: 5,
-    steps: ['Sit facing the handles and set the start angle to one side.', 'Brace your legs against the pads and hold the handles.', 'Turn your upper body slowly to the other side.', 'Return slowly. Do all reps, then switch sides.'], tip: 'Move slowly and keep the range comfortable for your back.' }),
+    pos: 'kneeling', grip: 'handles', mot: 'core-rotate', iso: true, avoid: ['lowerback'], load: 0.25, inc: 5,
+    steps: ['Set the start angle to one side and kneel on the turning cushion, facing the handles.', 'Keep your legs between the side pads and hold the handles.', 'Keep your chest still and turn your hips and legs slowly to the other side.', 'Return slowly. Do all reps, then switch sides.'], tip: 'Move slowly and keep the range comfortable for your back.' }),
   E('farmer-carry', 'Farmer\'s Carry', 'dumbbells', 'core', 'core', { retired: true,
     s: ['traps', 'forearms'], pos: 'standing', grip: 'dumbbell', mot: 'carry', unit: 'sec', perHand: true, load: 0.35, inc: 2,
     steps: ['Pick up heavy dumbbells, one in each hand.', 'Stand tall, shoulders back.', 'Walk with short, steady steps for the time shown.', 'Put the weights down carefully.'] }),

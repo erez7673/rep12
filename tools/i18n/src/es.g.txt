@@ -1,0 +1,4 @@
+1741	Torsión de tronco (giro de rodillas)
+1742	Fija el ángulo inicial hacia un lado y arrodíllate en el cojín giratorio, de frente a las asas.
+1743	Mantén las piernas entre los apoyos laterales y sujeta las asas.
+1744	Mantén el pecho quieto y gira despacio la cadera y las piernas hacia el otro lado.

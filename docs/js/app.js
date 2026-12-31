@@ -1,6 +1,6 @@
 // App shell: router, bottom navigation, event delegation and the timer loop.
 import { state, profile, touchProfile } from './store.js';
-import { upgradePlan, dayCap, applyProfileAreas, dropRetired, dayName } from './planner.js';
+import { upgradePlan, dayCap, applyProfileAreas, dropRetired, dropKneeling, dayName } from './planner.js';
 import { t, initSettings, loadLang } from './i18n.js';
 import { localizeData } from './localize.js';
 import { actions, icon, $, closeSheet, fmtClock, applyTheme, applyA11y } from './ui.js';
@@ -165,6 +165,7 @@ function upgradePlans() {
   let changed = false;
   for (const p of Object.values(state.profiles)) {
     let c = upgradePlan(p);
+    if (dropKneeling(p)) c = true;
     // No day may have more exercises than set in the profile.
     for (const day of p.plan?.days || []) if (day.items.length > dayCap(p)) { day.items = day.items.slice(0, dayCap(p)); c = true; }
     // Workout days follow the muscle areas chosen under Profile → Build your custom plan, bigger muscles first.

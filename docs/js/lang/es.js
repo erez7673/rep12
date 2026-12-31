@@ -1736,4 +1736,8 @@ export default {
   1738: "Estira el otro brazo hacia arriba, por encima de la cabeza, e inclínate suavemente hacia la mano que está en la cadera.",
   1739: "Sujétate por detrás de los muslos y lleva suavemente las dos rodillas hacia el pecho.",
   1740: "Mantén la cabeza y los hombros en el suelo, respira despacio y aguanta.",
+  1741: "Torsión de tronco (giro de rodillas)",
+  1742: "Fija el ángulo inicial hacia un lado y arrodíllate en el cojín giratorio, de frente a las asas.",
+  1743: "Mantén las piernas entre los apoyos laterales y sujeta las asas.",
+  1744: "Mantén el pecho quieto y gira despacio la cadera y las piernas hacia el otro lado.",
 };

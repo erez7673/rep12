@@ -1736,4 +1736,8 @@ export default {
   1738: "Allunga l'altro braccio in alto sopra la testa e inclinati delicatamente verso la mano sul fianco.",
   1739: "Tieni le cosce da dietro e tira delicatamente entrambe le ginocchia verso il petto.",
   1740: "Tieni testa e spalle a terra, respira lentamente e mantieni.",
+  1741: "Torsione del busto (rotazione in ginocchio)",
+  1742: "Imposta l'angolo di partenza da un lato e inginocchiati sul cuscino girevole, di fronte alle maniglie.",
+  1743: "Tieni le gambe tra le imbottiture laterali e impugna le maniglie.",
+  1744: "Tieni fermo il petto e ruota piano fianchi e gambe verso l'altro lato.",
 };
